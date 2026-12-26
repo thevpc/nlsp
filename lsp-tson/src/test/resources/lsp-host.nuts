@@ -1,0 +1,21 @@
+{
+  blank : false ,
+  executable : true ,
+  platformApplication : true ,
+  name : "NLSP Host" ,
+  id : "net.thevpc.nlsp:lsp-host#1.0.0.0" ,
+  condition : {blank : false, platform : ["java"]} ,
+  description : "LSP4J host that resolves and loads NLSP language plugins through Nuts" ,
+  packaging : "jar" ,
+  parents : ["net.thevpc.nlsp:nlsp-parent#1.0.0.0"] ,
+  categories : [] ,
+  dependencies : [
+    "net.thevpc.nlsp:lsp-api" ,
+    "org.eclipse.lsp4j:org.eclipse.lsp4j" ,
+    "net.thevpc.nuts:nuts" ,
+    "net.thevpc.nuts:nuts-runtime" ,
+    "org.junit.jupiter:junit-jupiter-api?scope=test-api" ,
+    "org.junit.jupiter:junit-jupiter-engine?scope=test-api"
+  ] ,
+  flags : ["platform-app", "exec"]
+}

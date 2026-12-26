@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>net.thevpc.nlsp</groupId>
+        <artifactId>nlsp-parent</artifactId>
+        <version>1.0.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <artifactId>lsp-noapi</artifactId>
+    <name>NLSP NoAPI Language Support</name>
+    <description>NoAPI condensed TSON validation, completion and hover for NLSP</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>net.thevpc.nlsp</groupId>
+            <artifactId>lsp-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>net.thevpc.nuts</groupId>
+            <artifactId>nuts</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>net.thevpc.nuts</groupId>
+            <artifactId>nuts-runtime</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>net.thevpc.noapi</groupId>
+            <artifactId>noapi</artifactId>
+            <version>1.2.0.0</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>net.thevpc.nuts</groupId>
+                    <artifactId>nuts</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>net.thevpc.nuts</groupId>
+                    <artifactId>nuts-runtime</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>net.thevpc.nuts</groupId>
+                    <artifactId>nuts-boot</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.jruby</groupId>
+                    <artifactId>jruby-complete</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.asciidoctor</groupId>
+                    <artifactId>asciidoctorj</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.github.javaparser</groupId>
+                    <artifactId>javaparser-core</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>org.ow2.asm</groupId>
+                    <artifactId>asm</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>net.thevpc.nmarkdown</groupId>
+                    <artifactId>nmarkdown</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>

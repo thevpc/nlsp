@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>net.thevpc.nlsp</groupId>
+    <artifactId>nlsp-parent</artifactId>
+    <version>1.0.0.0</version>
+    <packaging>pom</packaging>
+    <name>NLSP</name>
+    <description>Nuts Language Server Protocol host and language plugins</description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <maven.compiler.release>17</maven.compiler.release>
+        <lsp4j.version>0.23.1</lsp4j.version>
+        <nuts.api.version>1.2.0</nuts.api.version>
+        <nuts.impl.version>1.2.0.0</nuts.impl.version>
+        <junit.version>5.10.0</junit.version>
+    </properties>
+
+    <modules>
+        <module>lsp-api</module>
+        <module>lsp-dummy-plugin</module>
+        <module>lsp-tson</module>
+        <module>lsp-noapi</module>
+        <module>lsp-host</module>
+        <module>netbeans-plugin</module>
+        <module>intellij-plugin</module>
+    </modules>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>net.thevpc.nlsp</groupId>
+                <artifactId>lsp-api</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.eclipse.lsp4j</groupId>
+                <artifactId>org.eclipse.lsp4j</artifactId>
+                <version>${lsp4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>net.thevpc.nuts</groupId>
+                <artifactId>nuts</artifactId>
+                <version>${nuts.api.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>net.thevpc.nuts</groupId>
+                <artifactId>nuts-runtime</artifactId>
+                <version>${nuts.impl.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter-api</artifactId>
+                <version>${junit.version}</version>
+                <scope>test</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter-engine</artifactId>
+                <version>${junit.version}</version>
+                <scope>test</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.11.0</version>
+                    <configuration>
+                        <release>${maven.compiler.release}</release>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.2.5</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <version>3.4.2</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>

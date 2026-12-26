@@ -1,0 +1,85 @@
+{
+  "name": "MTF",
+  "scopeName": "source.mtf",
+  "patterns": [
+    { "include": "#embedded" },
+    { "include": "#code" },
+    { "include": "#titles" },
+    { "include": "#styles" },
+    { "include": "#markdown" },
+    { "include": "#escapes" },
+    { "include": "#markers" }
+  ],
+  "repository": {
+    "embedded": {
+      "patterns": [
+        {
+          "name": "meta.embedded.block.mtf",
+          "begin": "\\[\\[[A-Za-z0-9_!#+.-]+:",
+          "end": "\\]\\]"
+        }
+      ]
+    },
+    "code": {
+      "patterns": [
+        {
+          "name": "string.quoted.triple.backtick.mtf",
+          "begin": "```",
+          "end": "```"
+        },
+        {
+          "name": "string.quoted.backtick.mtf",
+          "match": "`[^`\\n]+`"
+        }
+      ]
+    },
+    "titles": {
+      "patterns": [
+        {
+          "name": "markup.heading.mtf",
+          "match": "^#+\\)[^\\n]*"
+        }
+      ]
+    },
+    "styles": {
+      "patterns": [
+        {
+          "name": "entity.name.function.decorator.mtf",
+          "match": "##[:{][^: \\n}]+[: ]"
+        },
+        {
+          "name": "keyword.operator.mtf",
+          "match": "##+|##\\}|\\}##"
+        }
+      ]
+    },
+    "markdown": {
+      "patterns": [
+        {
+          "name": "markup.bold.mtf",
+          "match": "\\*\\*\\*[^*\\n]+\\*\\*\\*|\\*\\*[^*\\n]+\\*\\*"
+        },
+        {
+          "name": "markup.italic.mtf",
+          "match": "\\*[^*\\n]+\\*"
+        }
+      ]
+    },
+    "escapes": {
+      "patterns": [
+        {
+          "name": "constant.character.escape.mtf",
+          "match": "\\\\[\\\\#`*\\[\\]\\u001E]|\\\\```"
+        }
+      ]
+    },
+    "markers": {
+      "patterns": [
+        {
+          "name": "string.mtf",
+          "match": "##[^#\\n]+##"
+        }
+      ]
+    }
+  }
+}

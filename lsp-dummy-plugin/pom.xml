@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>net.thevpc.nlsp</groupId>
+        <artifactId>nlsp-parent</artifactId>
+        <version>1.0.0.0</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <artifactId>lsp-dummy-plugin</artifactId>
+    <name>NLSP Dummy Plugin</name>
+    <description>Smoke-test plugin used by the host integration tests</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>net.thevpc.nlsp</groupId>
+            <artifactId>lsp-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+</project>

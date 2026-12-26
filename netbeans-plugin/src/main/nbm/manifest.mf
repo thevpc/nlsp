@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+OpenIDE-Module-Layer: net/thevpc/nlsp/nb/layer.xml
+OpenIDE-Module-Localizing-Bundle: net/thevpc/nlsp/nb/Bundle.properties
+OpenIDE-Module-Name: NLSP TSON

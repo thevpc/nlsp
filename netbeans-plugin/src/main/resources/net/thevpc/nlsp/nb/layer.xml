@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE filesystem PUBLIC "-//NetBeans//DTD Filesystem 1.2//EN" "http://www.netbeans.org/dtds/filesystem-1_2.dtd">
+<filesystem>
+    <folder name="Services">
+        <folder name="MIMEResolver">
+            <file name="net-thevpc-nlsp-nb-TsonMimeResolver.xml">
+                <attr name="instanceCreate" methodvalue="org.openide.filesystems.MIMEResolver.create"/>
+                <attr name="instanceClass" stringvalue="org.openide.filesystems.MIMEResolver"/>
+                <attr name="mimeType" stringvalue="text/x-tson"/>
+                <attr name="ext.0" stringvalue="tson"/>
+                <attr name="ext.1" stringvalue="nuts"/>
+                <attr name="position" intvalue="500"/>
+                <attr name="displayName" bundlevalue="net.thevpc.nlsp.nb.Bundle#TsonResolver"/>
+            </file>
+            <file name="net-thevpc-nlsp-nb-NtfMimeResolver.xml">
+                <attr name="instanceCreate" methodvalue="org.openide.filesystems.MIMEResolver.create"/>
+                <attr name="instanceClass" stringvalue="org.openide.filesystems.MIMEResolver"/>
+                <attr name="mimeType" stringvalue="text/x-ntf"/>
+                <attr name="ext.0" stringvalue="ntf"/>
+                <attr name="position" intvalue="500"/>
+                <attr name="displayName" bundlevalue="net.thevpc.nlsp.nb.Bundle#NtfResolver"/>
+            </file>
+            <file name="net-thevpc-nlsp-nb-MtfMimeResolver.xml">
+                <attr name="instanceCreate" methodvalue="org.openide.filesystems.MIMEResolver.create"/>
+                <attr name="instanceClass" stringvalue="org.openide.filesystems.MIMEResolver"/>
+                <attr name="mimeType" stringvalue="text/x-mtf"/>
+                <attr name="ext.0" stringvalue="mtf"/>
+                <attr name="position" intvalue="500"/>
+                <attr name="displayName" bundlevalue="net.thevpc.nlsp.nb.Bundle#MtfResolver"/>
+            </file>
+        </folder>
+    </folder>
+    <folder name="Editors">
+        <folder name="text">
+            <folder name="x-tson">
+                <folder name="MultiView">
+                    <file name="net-thevpc-nlsp-nb-TsonDataObject-createEditor.instance">
+                        <attr name="instanceCreate" methodvalue="org.netbeans.core.spi.multiview.MultiViewFactory.createMultiViewDescription"/>
+                        <attr name="instanceClass" stringvalue="org.netbeans.core.multiview.ContextAwareDescription"/>
+                        <attr name="class" stringvalue="net.thevpc.nlsp.nb.TsonDataObject"/>
+                        <attr name="displayName" bundlevalue="net.thevpc.nlsp.nb.Bundle#TsonSource"/>
+                        <attr name="preferredID" stringvalue="tson.source"/>
+                        <attr name="persistenceType" intvalue="1"/>
+                        <attr name="position" intvalue="100"/>
+                        <attr name="method" stringvalue="createEditor"/>
+                        <attr name="sourceview" boolvalue="true"/>
+                    </file>
+                </folder>
+                <file name="net-thevpc-nlsp-nb-TsonEditorKit.instance">
+                    <attr name="instanceClass" stringvalue="net.thevpc.nlsp.nb.TsonEditorKit"/>
+                    <attr name="instanceOf" stringvalue="javax.swing.text.EditorKit"/>
+                </file>
+                <file name="net-thevpc-nlsp-nb-TsonLanguageServerProvider.instance">
+                    <attr name="instanceClass" stringvalue="net.thevpc.nlsp.nb.TsonLanguageServerProvider"/>
+                    <attr name="instanceOf" stringvalue="org.netbeans.modules.lsp.client.spi.LanguageServerProvider"/>
+                </file>
+                <file name="tson.tmLanguage.json" url="nbresloc:/net/thevpc/nlsp/nb/tson.tmLanguage.json">
+                    <attr name="textmate-grammar" stringvalue="source.tson"/>
+                </file>
+            </folder>
+            <folder name="x-ntf">
+                <folder name="MultiView">
+                    <file name="net-thevpc-nlsp-nb-NtfDataObject-createEditor.instance">
+                        <attr name="instanceCreate" methodvalue="org.netbeans.core.spi.multiview.MultiViewFactory.createMultiViewDescription"/>
+                        <attr name="instanceClass" stringvalue="org.netbeans.core.multiview.ContextAwareDescription"/>
+                        <attr name="class" stringvalue="net.thevpc.nlsp.nb.NtfDataObject"/>
+                        <attr name="displayName" bundlevalue="net.thevpc.nlsp.nb.Bundle#NtfSource"/>
+                        <attr name="preferredID" stringvalue="ntf.source"/>
+                        <attr name="persistenceType" intvalue="1"/>
+                        <attr name="position" intvalue="100"/>
+                        <attr name="method" stringvalue="createEditor"/>
+                        <attr name="sourceview" boolvalue="true"/>
+                    </file>
+                </folder>
+                <file name="net-thevpc-nlsp-nb-NtfEditorKit.instance">
+                    <attr name="instanceClass" stringvalue="net.thevpc.nlsp.nb.NtfEditorKit"/>
+                    <attr name="instanceOf" stringvalue="javax.swing.text.EditorKit"/>
+                </file>
+                <file name="net-thevpc-nlsp-nb-NtfLanguageServerProvider.instance">
+                    <attr name="instanceClass" stringvalue="net.thevpc.nlsp.nb.TsonLanguageServerProvider"/>
+                    <attr name="instanceOf" stringvalue="org.netbeans.modules.lsp.client.spi.LanguageServerProvider"/>
+                </file>
+                <file name="ntf.tmLanguage.json" url="nbresloc:/net/thevpc/nlsp/nb/ntf.tmLanguage.json">
+                    <attr name="textmate-grammar" stringvalue="source.ntf"/>
+                </file>
+            </folder>
+            <folder name="x-mtf">
+                <folder name="MultiView">
+                    <file name="net-thevpc-nlsp-nb-MtfDataObject-createEditor.instance">
+                        <attr name="instanceCreate" methodvalue="org.netbeans.core.spi.multiview.MultiViewFactory.createMultiViewDescription"/>
+                        <attr name="instanceClass" stringvalue="org.netbeans.core.multiview.ContextAwareDescription"/>
+                        <attr name="class" stringvalue="net.thevpc.nlsp.nb.MtfDataObject"/>
+                        <attr name="displayName" bundlevalue="net.thevpc.nlsp.nb.Bundle#MtfSource"/>
+                        <attr name="preferredID" stringvalue="mtf.source"/>
+                        <attr name="persistenceType" intvalue="1"/>
+                        <attr name="position" intvalue="100"/>
+                        <attr name="method" stringvalue="createEditor"/>
+                        <attr name="sourceview" boolvalue="true"/>
+                    </file>
+                </folder>
+                <file name="net-thevpc-nlsp-nb-MtfEditorKit.instance">
+                    <attr name="instanceClass" stringvalue="net.thevpc.nlsp.nb.MtfEditorKit"/>
+                    <attr name="instanceOf" stringvalue="javax.swing.text.EditorKit"/>
+                </file>
+                <file name="net-thevpc-nlsp-nb-MtfLanguageServerProvider.instance">
+                    <attr name="instanceClass" stringvalue="net.thevpc.nlsp.nb.TsonLanguageServerProvider"/>
+                    <attr name="instanceOf" stringvalue="org.netbeans.modules.lsp.client.spi.LanguageServerProvider"/>
+                </file>
+                <file name="mtf.tmLanguage.json" url="nbresloc:/net/thevpc/nlsp/nb/mtf.tmLanguage.json">
+                    <attr name="textmate-grammar" stringvalue="source.mtf"/>
+                </file>
+            </folder>
+        </folder>
+    </folder>
+    <folder name="Loaders">
+        <folder name="text">
+            <folder name="x-tson">
+                <folder name="Factories">
+                    <file name="net-thevpc-nlsp-nb-TsonDataObject.instance">
+                        <attr name="position" intvalue="300"/>
+                        <attr name="displayName" bundlevalue="net.thevpc.nlsp.nb.Bundle#TsonLoader"/>
+                        <attr name="instanceCreate" methodvalue="org.openide.loaders.DataLoaderPool.factory"/>
+                        <attr name="dataObjectClass" stringvalue="net.thevpc.nlsp.nb.TsonDataObject"/>
+                        <attr name="mimeType" stringvalue="text/x-tson"/>
+                    </file>
+                </folder>
+            </folder>
+            <folder name="x-ntf">
+                <folder name="Factories">
+                    <file name="net-thevpc-nlsp-nb-NtfDataObject.instance">
+                        <attr name="position" intvalue="300"/>
+                        <attr name="displayName" bundlevalue="net.thevpc.nlsp.nb.Bundle#NtfLoader"/>
+                        <attr name="instanceCreate" methodvalue="org.openide.loaders.DataLoaderPool.factory"/>
+                        <attr name="dataObjectClass" stringvalue="net.thevpc.nlsp.nb.NtfDataObject"/>
+                        <attr name="mimeType" stringvalue="text/x-ntf"/>
+                    </file>
+                </folder>
+            </folder>
+            <folder name="x-mtf">
+                <folder name="Factories">
+                    <file name="net-thevpc-nlsp-nb-MtfDataObject.instance">
+                        <attr name="position" intvalue="300"/>
+                        <attr name="displayName" bundlevalue="net.thevpc.nlsp.nb.Bundle#MtfLoader"/>
+                        <attr name="instanceCreate" methodvalue="org.openide.loaders.DataLoaderPool.factory"/>
+                        <attr name="dataObjectClass" stringvalue="net.thevpc.nlsp.nb.MtfDataObject"/>
+                        <attr name="mimeType" stringvalue="text/x-mtf"/>
+                    </file>
+                </folder>
+            </folder>
+        </folder>
+    </folder>
+</filesystem>

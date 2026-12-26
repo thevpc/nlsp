@@ -1,0 +1,85 @@
+{
+  "blank": false,
+  "description": "Nuts bash shell companion",
+  "condition": {
+    "blank": false,
+    "platform": [
+      "java#1.8"
+    ]
+  },
+  "packaging": "jar",
+  "genericName": "Bash Compatible Shell",
+  "name": "Nuts Community Toolbox Shell Lib",
+  "id": "net.thevpc.nsh:nsh-lib#1.2.0.0",
+  "properties": [
+    {
+      "blank": false,
+      "condition": {},
+      "name": "project.build.sourceEncoding",
+      "value": "UTF-8"
+    },
+    {
+      "blank": false,
+      "condition": {},
+      "name": "maven.compiler.source",
+      "value": "1.8"
+    },
+    {
+      "blank": false,
+      "condition": {},
+      "name": "maven.compiler.target",
+      "value": "1.8"
+    },
+    {
+      "blank": false,
+      "condition": {},
+      "name": "github.global.server",
+      "value": "github"
+    },
+    {
+      "blank": false,
+      "condition": {},
+      "name": "nuts.internal.java.compiler-hint",
+      "value": "java#1.8"
+    }
+  ],
+  "icons": [
+    "classpath://net/thevpc/nuts/toolbox/nsh/nsh.svg",
+    "classpath://net/thevpc/nuts/toolbox/nsh/nsh.png",
+    "classpath://net/thevpc/nuts/toolbox/nsh/nsh.ico"
+  ],
+  "categories": [
+    "/System/TerminalEmulator",
+    "/Settings/PackageManager/Nuts"
+  ],
+  "dependencies": [
+    "net.thevpc.nuts:nuts#1.2.0",
+    "org.junit.jupiter:junit-jupiter-api#5.8.2?scope=test-api"
+  ],
+  "developers": [
+    {
+      "properties": {
+        "picUrl": "https://gravatar.com/avatar/977025550163b4a91397007f6ea9ee17"
+      },
+      "url": "https://tahabensalah.net",
+      "email": "taha.bensalah@gmail.com",
+      "organization": {
+        "properties": {},
+        "url": "https://thevpc.net",
+        "name": "thevpc open source initiative",
+        "id": "thevpc open source initiative"
+      },
+      "timezone": "Africa/Tunis",
+      "name": "Taha Ben Salah",
+      "id": "taha.bensalah@gmail.com"
+    }
+  ],
+  "licenses": [
+    {
+      "properties": {},
+      "url": "https://www.gnu.org/licenses/lgpl-3.0.en.html",
+      "name": "GNU LESSER GENERAL PUBLIC LICENSE Version",
+      "id": "GNU LESSER GENERAL PUBLIC LICENSE Version"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "name": "NTF",
+  "scopeName": "source.ntf",
+  "patterns": [
+    { "include": "#code" },
+    { "include": "#titles" },
+    { "include": "#styles" },
+    { "include": "#escapes" },
+    { "include": "#markers" }
+  ],
+  "repository": {
+    "code": {
+      "patterns": [
+        {
+          "name": "string.quoted.triple.backtick.ntf",
+          "begin": "```",
+          "end": "```",
+          "patterns": [
+            {
+              "name": "support.type.qualifier.ntf",
+              "match": "^[A-Za-z0-9_+#.-]+"
+            }
+          ]
+        }
+      ]
+    },
+    "titles": {
+      "patterns": [
+        {
+          "name": "markup.heading.ntf",
+          "match": "^#+\\)[^\\n]*"
+        }
+      ]
+    },
+    "styles": {
+      "patterns": [
+        {
+          "name": "entity.name.function.decorator.ntf",
+          "match": "##[:{][^: \\n}]+[: ]"
+        },
+        {
+          "name": "keyword.operator.ntf",
+          "match": "##+|##\\}|\\}##"
+        }
+      ]
+    },
+    "escapes": {
+      "patterns": [
+        {
+          "name": "constant.character.escape.ntf",
+          "match": "\\\\[\\\\#`\\u001E]|\\\\```"
+        }
+      ]
+    },
+    "markers": {
+      "patterns": [
+        {
+          "name": "string.ntf",
+          "match": "##[^#\\n]+##"
+        }
+      ]
+    }
+  }
+}

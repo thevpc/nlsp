@@ -1,0 +1,4 @@
+net.thevpc.nlsp.tson.TsonFormatSupport
+net.thevpc.nlsp.tson.NutsDescriptorSupport
+net.thevpc.nlsp.tson.NtfFormatSupport
+net.thevpc.nlsp.tson.MtfFormatSupport

@@ -1,0 +1,22 @@
+<idea-plugin>
+  <id>net.thevpc.nlsp.idea</id>
+  <name>NLSP</name>
+  <version>1.0.0</version>
+  <vendor>thevpc</vendor>
+  <category>Languages</category>
+  <idea-version since-build="253"/>
+  <description><![CDATA[
+    Nuts Language Server Protocol support for TSON, Nuts descriptors (<code>.nuts</code>),
+    NoAPI (<code>.noapi.tson</code>), NTF and MTF files.
+  ]]></description>
+  <depends>com.intellij.modules.platform</depends>
+  <depends>com.intellij.modules.lsp</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <platform.lsp.serverSupportProvider implementation="net.thevpc.nlsp.idea.NlspLspServerSupportProvider"/>
+    <fileType name="NLSP"
+              implementationClass="net.thevpc.nlsp.idea.NlspFileType"
+              fieldName="INSTANCE"
+              language="TEXT"
+              extensions="tson;nuts;ntf;mtf;hl"/>
+  </extensions>
+</idea-plugin>
