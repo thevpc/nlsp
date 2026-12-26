@@ -1,8 +1,13 @@
 package net.thevpc.nlsp.host;
 
+import net.thevpc.nlsp.api.ColorInformation;
+import net.thevpc.nlsp.api.ColorPresentation;
+import net.thevpc.nlsp.api.ColorPresentationSupport;
+import net.thevpc.nlsp.api.ColorValue;
 import net.thevpc.nlsp.api.CompletionSupport;
 import net.thevpc.nlsp.api.DefinitionSupport;
 import net.thevpc.nlsp.api.Diagnostic;
+import net.thevpc.nlsp.api.DocumentColorSupport;
 import net.thevpc.nlsp.api.DocumentSymbol;
 import net.thevpc.nlsp.api.FormatSupport;
 import net.thevpc.nlsp.api.FormattingSupport;
@@ -17,6 +22,7 @@ import net.thevpc.nlsp.api.SymbolSupport;
 import net.thevpc.nlsp.api.TextDocument;
 import net.thevpc.nlsp.api.TextEdit;
 import net.thevpc.nlsp.api.WorkspaceEdit;
+import org.eclipse.lsp4j.ColorPresentationParams;
 import org.eclipse.lsp4j.CompletionItem;
 import org.eclipse.lsp4j.CompletionList;
 import org.eclipse.lsp4j.CompletionOptions;
@@ -28,6 +34,7 @@ import org.eclipse.lsp4j.DidChangeWatchedFilesParams;
 import org.eclipse.lsp4j.DidCloseTextDocumentParams;
 import org.eclipse.lsp4j.DidOpenTextDocumentParams;
 import org.eclipse.lsp4j.DidSaveTextDocumentParams;
+import org.eclipse.lsp4j.DocumentColorParams;
 import org.eclipse.lsp4j.DocumentFormattingParams;
 import org.eclipse.lsp4j.DocumentSymbolParams;
 import org.eclipse.lsp4j.FormattingOptions;
@@ -131,6 +138,9 @@ public final class NLspLanguageServer implements LanguageServer, TextDocumentSer
             SemanticTokensWithRegistrationOptions semantic = new SemanticTokensWithRegistrationOptions(legend);
             semantic.setFull(true);
             capabilities.setSemanticTokensProvider(semantic);
+        }
+        if (plugins.has(DocumentColorSupport.class)) {
+            capabilities.setColorProvider(true);
         }
         InitializeResult result = new InitializeResult(capabilities, new ServerInfo("nlsp", serverVersion));
         return CompletableFuture.completedFuture(result);
@@ -444,6 +454,60 @@ public final class NLspLanguageServer implements LanguageServer, TextDocumentSer
             }
         }
         return CompletableFuture.completedFuture(edits);
+    }
+
+    @Override
+    public CompletableFuture<List<org.eclipse.lsp4j.ColorInformation>> documentColor(DocumentColorParams params) {
+        TextDocument document = document(params.getTextDocument());
+        if (document == null) {
+            return CompletableFuture.completedFuture(Collections.emptyList());
+        }
+        List<org.eclipse.lsp4j.ColorInformation> colors = new ArrayList<>();
+        for (FormatSupport support : plugins.supportsFor(document)) {
+            if (support instanceof DocumentColorSupport colorSupport) {
+                try {
+                    List<ColorInformation> found = colorSupport.documentColors(document);
+                    if (found != null) {
+                        for (ColorInformation info : found) {
+                            if (info != null) {
+                                colors.add(LspConversions.toLsp(info));
+                            }
+                        }
+                    }
+                } catch (Throwable error) {
+                    plugins.disable(support, error);
+                }
+            }
+        }
+        return CompletableFuture.completedFuture(colors);
+    }
+
+    @Override
+    public CompletableFuture<List<org.eclipse.lsp4j.ColorPresentation>> colorPresentation(ColorPresentationParams params) {
+        TextDocument document = document(params.getTextDocument());
+        if (document == null || params.getRange() == null || params.getColor() == null) {
+            return CompletableFuture.completedFuture(Collections.emptyList());
+        }
+        net.thevpc.nlsp.api.Range range = LspConversions.fromLsp(params.getRange());
+        ColorValue color = LspConversions.fromLsp(params.getColor());
+        List<org.eclipse.lsp4j.ColorPresentation> presentations = new ArrayList<>();
+        for (FormatSupport support : plugins.supportsFor(document)) {
+            if (support instanceof ColorPresentationSupport presentationSupport) {
+                try {
+                    List<ColorPresentation> found = presentationSupport.colorPresentations(document, range, color);
+                    if (found != null) {
+                        for (ColorPresentation presentation : found) {
+                            if (presentation != null) {
+                                presentations.add(LspConversions.toLsp(presentation));
+                            }
+                        }
+                    }
+                } catch (Throwable error) {
+                    plugins.disable(support, error);
+                }
+            }
+        }
+        return CompletableFuture.completedFuture(presentations);
     }
 
     @Override

@@ -1,5 +1,7 @@
 package net.thevpc.nlsp.host;
 
+import net.thevpc.nlsp.api.ColorPresentation;
+import net.thevpc.nlsp.api.ColorValue;
 import net.thevpc.nlsp.api.CompletionItem;
 import net.thevpc.nlsp.api.CompletionItemKind;
 import net.thevpc.nlsp.api.Diagnostic;
@@ -153,6 +155,28 @@ final class LspConversions {
 
     static org.eclipse.lsp4j.Location toLsp(Location location) {
         return new org.eclipse.lsp4j.Location(location.uri(), toLsp(location.range()));
+    }
+
+    static org.eclipse.lsp4j.Color toLsp(ColorValue color) {
+        return new org.eclipse.lsp4j.Color(color.red(), color.green(), color.blue(), color.alpha());
+    }
+
+    static ColorValue fromLsp(org.eclipse.lsp4j.Color color) {
+        if (color == null) {
+            return null;
+        }
+        return new ColorValue(color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha());
+    }
+
+    static org.eclipse.lsp4j.ColorInformation toLsp(net.thevpc.nlsp.api.ColorInformation info) {
+        return new org.eclipse.lsp4j.ColorInformation(toLsp(info.range()), toLsp(info.color()));
+    }
+
+    static org.eclipse.lsp4j.ColorPresentation toLsp(ColorPresentation presentation) {
+        org.eclipse.lsp4j.TextEdit edit = presentation.textEdit() == null
+                ? null
+                : toLsp(presentation.textEdit());
+        return new org.eclipse.lsp4j.ColorPresentation(presentation.label(), edit);
     }
 
     static org.eclipse.lsp4j.TextEdit toLsp(TextEdit edit) {

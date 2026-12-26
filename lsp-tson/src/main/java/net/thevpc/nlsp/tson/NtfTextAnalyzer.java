@@ -1,5 +1,7 @@
 package net.thevpc.nlsp.tson;
 
+import net.thevpc.nlsp.api.ColorInformation;
+import net.thevpc.nlsp.api.ColorValue;
 import net.thevpc.nlsp.api.Diagnostic;
 import net.thevpc.nlsp.api.DiagnosticSeverity;
 import net.thevpc.nlsp.api.Range;
@@ -28,10 +30,12 @@ final class NtfTextAnalyzer {
     static final class Result {
         final List<Diagnostic> diagnostics;
         final List<SemanticToken> tokens;
+        final List<ColorInformation> colors;
 
-        Result(List<Diagnostic> diagnostics, List<SemanticToken> tokens) {
+        Result(List<Diagnostic> diagnostics, List<SemanticToken> tokens, List<ColorInformation> colors) {
             this.diagnostics = diagnostics;
             this.tokens = tokens;
+            this.colors = colors;
         }
     }
 
@@ -92,6 +96,7 @@ final class NtfTextAnalyzer {
     private final Deque<Frame> stack = new ArrayDeque<>();
     private final List<Diagnostic> diagnostics = new ArrayList<>();
     private final List<SemanticToken> tokens = new ArrayList<>();
+    private final List<ColorInformation> colors = new ArrayList<>();
     private int i;
     private boolean wasNewLine = true;
 
@@ -106,7 +111,7 @@ final class NtfTextAnalyzer {
 
     static Result analyze(TextDocument document, boolean markdown) {
         if (document == null || document.text() == null || document.text().isEmpty()) {
-            return new Result(List.of(), List.of());
+            return new Result(List.of(), List.of(), List.of());
         }
         NtfTextAnalyzer analyzer = new NtfTextAnalyzer(document, markdown);
         analyzer.run();
@@ -117,7 +122,8 @@ final class NtfTextAnalyzer {
         analyzer.tokens.sort(Comparator
                 .comparingInt((SemanticToken t) -> t.range().start().line())
                 .thenComparingInt(t -> t.range().start().character()));
-        return new Result(List.copyOf(analyzer.diagnostics), List.copyOf(analyzer.tokens));
+        return new Result(List.copyOf(analyzer.diagnostics), List.copyOf(analyzer.tokens),
+                ColorSupportUtil.sorted(analyzer.colors));
     }
 
     private void run() {
@@ -500,6 +506,7 @@ final class NtfTextAnalyzer {
     private void openStyleHeader(int markerStart, int markerEnd, int nameStart, int nameEnd,
                                  int headerEnd, boolean composite, int closeCount) {
         String styleName = text.substring(nameStart, nameEnd);
+        extractStyleColors(nameStart, nameEnd);
         addToken(markerStart, markerEnd, "operator");
         addToken(nameStart, nameEnd, "keyword");
         if (nameEnd < headerEnd && !Character.isWhitespace(text.charAt(nameEnd))) {
@@ -514,6 +521,30 @@ final class NtfTextAnalyzer {
         stack.push(new Frame(Kind.STYLE, markerStart, headerEnd, composite,
                 false, closeCount, styleName, -1));
         i = headerEnd;
+    }
+
+    private void extractStyleColors(int nameStart, int nameEnd) {
+        int partStart = nameStart;
+        for (int p = nameStart; p <= nameEnd; p++) {
+            if (p == nameEnd || text.charAt(p) == ',') {
+                int start = partStart;
+                int end = p;
+                while (start < end && Character.isWhitespace(text.charAt(start))) {
+                    start++;
+                }
+                while (end > start && Character.isWhitespace(text.charAt(end - 1))) {
+                    end--;
+                }
+                if (end > start) {
+                    String component = text.substring(start, end);
+                    ColorValue color = ColorSupportUtil.parseNtfStyleColor(component);
+                    if (color != null) {
+                        colors.add(new ColorInformation(document.range(start, end), color));
+                    }
+                }
+                partStart = p + 1;
+            }
+        }
     }
 
     private static boolean isValidStyle(String name) {

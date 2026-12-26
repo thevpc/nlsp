@@ -1,11 +1,19 @@
 package net.thevpc.nlsp.tson;
 
+import net.thevpc.nlsp.api.ColorInformation;
+import net.thevpc.nlsp.api.ColorPresentation;
+import net.thevpc.nlsp.api.ColorPresentationSupport;
+import net.thevpc.nlsp.api.ColorValue;
 import net.thevpc.nlsp.api.Diagnostic;
 import net.thevpc.nlsp.api.DiagnosticSeverity;
+import net.thevpc.nlsp.api.DocumentColorSupport;
 import net.thevpc.nlsp.api.DocumentSymbol;
 import net.thevpc.nlsp.api.FormatSupport;
 import net.thevpc.nlsp.api.FormattingOptions;
 import net.thevpc.nlsp.api.FormattingSupport;
+import net.thevpc.nlsp.api.Hover;
+import net.thevpc.nlsp.api.HoverSupport;
+import net.thevpc.nlsp.api.Position;
 import net.thevpc.nlsp.api.Range;
 import net.thevpc.nlsp.api.SemanticToken;
 import net.thevpc.nlsp.api.SemanticTokensSupport;
@@ -23,7 +31,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class TsonFormatSupport implements FormatSupport, SymbolSupport, FormattingSupport, SemanticTokensSupport {
+public class TsonFormatSupport implements FormatSupport, SymbolSupport, FormattingSupport, SemanticTokensSupport,
+        DocumentColorSupport, ColorPresentationSupport, HoverSupport {
 
     @Override
     public List<String> languageIds() {
@@ -90,6 +99,37 @@ public class TsonFormatSupport implements FormatSupport, SymbolSupport, Formatti
         } catch (Throwable error) {
             return Collections.emptyList();
         }
+    }
+
+    protected boolean allowStandaloneHexColors() {
+        return false;
+    }
+
+    @Override
+    public List<ColorInformation> documentColors(TextDocument document) {
+        if (document == null || document.text() == null || document.text().isBlank()) {
+            return Collections.emptyList();
+        }
+        try {
+            return TsonColorSupport.colors(document, allowStandaloneHexColors());
+        } catch (Throwable error) {
+            return Collections.emptyList();
+        }
+    }
+
+    @Override
+    public Hover hover(TextDocument document, Position position) {
+        List<ColorInformation> colors = documentColors(document);
+        Hover hover = ColorSupportUtil.hover(colors, position);
+        if (hover == null) {
+            return null;
+        }
+        return hover;
+    }
+
+    @Override
+    public List<ColorPresentation> colorPresentations(TextDocument document, Range range, ColorValue color) {
+        return ColorSupportUtil.tsonPresentations(document, range, color);
     }
 
     @Override
