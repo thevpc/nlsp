@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fontscolors PUBLIC "-//NetBeans//DTD Editor Fonts and Colors settings 1.1//EN" "http://www.netbeans.org/dtds/EditorFontsColors-1_1.dtd">
+<fontscolors>
+    <!-- Light themes: explicit colors so mod-number/boolean are not left black when
+         the theme maps its base number token to black. -->
+    <fontcolor name="mod-number" foreColor="ffB35C00"/>
+    <fontcolor name="mod-boolean" foreColor="ff007A99"/>
+    <fontcolor name="mod-string" default="string"/>
+    <fontcolor name="mod-comment" default="comment"/>
+    <fontcolor name="mod-operator" default="operator"/>
+    <fontcolor name="mod-separator" default="separator"/>
+    <fontcolor name="mod-property" foreColor="ff9C1C7A"/>
+    <fontcolor name="mod-decorator" foreColor="ff7A3E9D">
+        <font style="italic"/>
+    </fontcolor>
+    <fontcolor name="mod-class" foreColor="ff1F4E9A">
+        <font style="bold"/>
+    </fontcolor>
+    <fontcolor name="mod-struct" foreColor="ff5B3C99">
+        <font style="italic"/>
+    </fontcolor>
+    <fontcolor name="mod-function" foreColor="ff00695C">
+        <font style="bold"/>
+    </fontcolor>
+</fontscolors>
