@@ -19,7 +19,7 @@ final class PluginClassLoader extends URLClassLoader {
 
     private static final String[] PARENT_FIRST_PREFIXES = {
             "java.", "javax.", "jdk.", "sun.", "com.sun.", "org.w3c.", "org.xml.",
-            "org.eclipse.lsp4j.", "com.google.gson."
+            "net.thevpc.nuts.", "org.eclipse.lsp4j.", "com.google.gson."
     };
 
     /**

@@ -74,10 +74,20 @@ final class ColorSupportUtil {
                 Math.max(0, Math.min(start, document.length())),
                 Math.max(0, Math.min(end, document.length())));
         String lower = original.toLowerCase(Locale.ROOT);
-        boolean background = lower.startsWith("b");
+        boolean background = isBackgroundStyle(lower);
         String hex = String.format("%02X%02X%02X", color.red8(), color.green8(), color.blue8());
         String replacement = (background ? "bx" : "fx") + hex;
         return List.of(new ColorPresentation("#" + hex, new TextEdit(range, replacement)));
+    }
+
+    private static boolean isBackgroundStyle(String lower) {
+        if (lower.startsWith("background")) {
+            return true;
+        }
+        if (lower.startsWith("bx")) {
+            return true;
+        }
+        return lower.length() > 1 && lower.charAt(0) == 'b' && Character.isDigit(lower.charAt(1));
     }
 
     static ColorInformation colorAt(List<ColorInformation> colors, Position position) {
@@ -257,7 +267,10 @@ final class ColorSupportUtil {
             NOptional<NColor> found = NColor.ofName(name);
             if (found != null && found.isPresent()) {
                 NColor color = found.get();
-                return ColorValue.of(color.red(), color.green(), color.blue(), color.alpha());
+                // Nuts named colors/resolve through rgb() as 24-bit values; treat
+                // them as opaque unless an explicit alpha carries value.
+                int alpha = color.alpha() == 0 ? 255 : color.alpha();
+                return ColorValue.of(color.red(), color.green(), color.blue(), alpha);
             }
         } catch (Throwable ignored) {
             // Not a color name.
@@ -305,7 +318,7 @@ final class ColorSupportUtil {
         if (ansi != null) {
             try {
                 NColor nc = NColor.ansiToColor(ansi);
-                return ColorValue.of(nc.red(), nc.green(), nc.blue(), nc.alpha());
+                return ColorValue.of(nc.red(), nc.green(), nc.blue(), 255);
             } catch (Throwable ignored) {
                 return null;
             }

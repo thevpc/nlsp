@@ -12,6 +12,7 @@ import net.thevpc.nlsp.api.Location;
 import net.thevpc.nlsp.api.Position;
 import net.thevpc.nlsp.api.Range;
 import net.thevpc.nlsp.api.TextDocument;
+import net.thevpc.nlsp.api.TextEdit;
 import net.thevpc.nuts.elem.NElement;
 import net.thevpc.nuts.elem.NElementReader;
 import net.thevpc.nuts.toolbox.noapi.convert.CondensedTsonDesugarer;
@@ -128,10 +129,56 @@ public class NoApiFormatSupport implements FormatSupport, CompletionSupport, Hov
         int lineStart = document.lineStartOffset(position.line());
         String linePrefix = text.substring(lineStart, Math.min(offset, text.length()));
         String context = NoApiVocabulary.contextAt(text, offset);
-        if (looksLikeTypePosition(linePrefix)) {
+        if (looksLikeMediaPosition(linePrefix)) {
+            context = NoApiVocabulary.CONTEXT_MEDIA;
+        } else if (looksLikeTypePosition(linePrefix)) {
             context = NoApiVocabulary.CONTEXT_SCHEMA;
         }
-        return NoApiVocabulary.complete(context, prefix);
+        List<CompletionItem> items = NoApiVocabulary.complete(context, prefix);
+        if (prefix.startsWith("@") && !items.isEmpty()) {
+            Range replaceRange = document.range(Math.max(0, offset - prefix.length()), offset);
+            List<CompletionItem> adjusted = new ArrayList<>(items.size());
+            for (CompletionItem item : items) {
+                if (item.label().startsWith("@")) {
+                    // NetBeans' identifier prefix does not include '@', so use the
+                    // bare name for completion filtering/prefix matching while a
+                    // full-range TextEdit still inserts the complete annotation.
+                    adjusted.add(new CompletionItem(
+                            item.label(),
+                            item.detail(),
+                            item.label().substring(1),
+                            item.kind(),
+                            item.documentation(),
+                            new TextEdit(replaceRange, item.label())
+                    ));
+                } else {
+                    adjusted.add(item);
+                }
+            }
+            return adjusted;
+        }
+        return items;
+    }
+
+    private static boolean looksLikeMediaPosition(String linePrefix) {
+        String s = linePrefix == null ? "" : linePrefix;
+        int open = s.lastIndexOf('(');
+        if (open < 0) {
+            return false;
+        }
+        int close = s.lastIndexOf(')', open);
+        String head = s.substring(0, open);
+        if (head.matches(".*\\bin\\s*:\\s*(?:@[A-Za-z_][A-Za-z0-9_-]*\\s+)?[A-Za-z_$][A-Za-z0-9_.$-]*\\s*")) {
+            return true;
+        }
+        if (head.matches(".*\\brequestBody\\s*:\\s*(?:@[A-Za-z_][A-Za-z0-9_-]*\\s+)?[A-Za-z_$][A-Za-z0-9_.$-]*\\s*")) {
+            return true;
+        }
+        if (head.matches(".*\\bout\\s*\\([^)]*\\)\\s*:\\s*(?:@[A-Za-z_][A-Za-z0-9_-]*\\s+)?[A-Za-z_$][A-Za-z0-9_.$-]*\\s*")) {
+            return true;
+        }
+        return head.matches(".*\\b[A-Za-z_$][A-Za-z0-9_.$-]*\\s*:\\s*[A-Za-z_$][A-Za-z0-9_.$-]*\\s*")
+                && close < open;
     }
 
     private static boolean looksLikeTypePosition(String linePrefix) {

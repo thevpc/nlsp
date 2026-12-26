@@ -17,6 +17,7 @@ public final class NutsLocator {
     public static final String MIME_TSON = "text/x-tson";
     public static final String MIME_NTF = "text/x-ntf";
     public static final String MIME_MTF = "text/x-mtf";
+    public static final String MIME_NTX = "text/x-ntx";
     public static final String HOST_ID = "net.thevpc.nlsp:lsp-host#1.0.0.0";
 
     private NutsLocator() {

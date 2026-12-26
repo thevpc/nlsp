@@ -244,6 +244,69 @@ class NoApiFormatSupportTest {
         assertTrue(schemaLabels.contains("@required"), schemaLabels.toString());
     }
 
+
+    @Test
+    void allSpecAnnotationsAreCompletedAfterAtPrefixAndTypedLetter() {
+        TextDocument document = doc("""
+                paths {
+                  GET("/x") {
+                    @r
+                  }
+                }
+                """);
+        List<CompletionItem> items = SUPPORT.complete(document, Position.of(2, 6));
+        List<String> labels = items.stream().map(CompletionItem::label).toList();
+        assertTrue(labels.contains("@required"), labels.toString());
+        assertTrue(labels.contains("@raw"), labels.toString());
+        CompletionItem required = items.stream().filter(i -> i.label().equals("@required")).findFirst().orElseThrow();
+        assertEquals("required", required.insertText());
+        assertNotNull(required.textEdit());
+        assertEquals("@required", required.textEdit().newText());
+        assertEquals(Range.of(2, 4, 2, 6), required.textEdit().range());
+
+        TextDocument all = doc("paths {\n  @\n}");
+        List<String> allLabels = SUPPORT.complete(all, Position.of(1, 3)).stream()
+                .map(CompletionItem::label).toList();
+        for (String expected : List.of(
+                "@openapi", "@summary", "@description", "@operationId", "@tags",
+                "@deprecated", "@enabled", "@security", "@example", "@metadata",
+                "@required", "@path", "@query", "@header", "@cookie", "@param",
+                "@body", "@raw")) {
+            assertTrue(allLabels.contains(expected), "missing " + expected + " in " + allLabels);
+        }
+    }
+
+    @Test
+    void specMediaShorthandsAndComponentContextsAreCompleted() {
+        String mediaText = """
+                paths {
+                  POST("/x") {
+                    out(200): Result(
+                  }
+                }
+                """;
+        TextDocument media = doc(mediaText);
+        int mediaOffset = mediaText.indexOf("Result(") + "Result(".length();
+        List<String> mediaLabels = SUPPORT.complete(media, positionAt(mediaText, mediaOffset)).stream()
+                .map(CompletionItem::label).toList();
+        for (String expected : List.of("yml", "html", "xls", "xlsx", "doc", "docx", "zip")) {
+            assertTrue(mediaLabels.contains(expected), "missing media " + expected + " in " + mediaLabels);
+        }
+
+        TextDocument schemes = doc("""
+                components {
+                  securitySchemes {
+                    
+                  }
+                }
+                """);
+        List<String> schemeLabels = SUPPORT.complete(schemes, Position.of(2, 6)).stream()
+                .map(CompletionItem::label).toList();
+        assertTrue(schemeLabels.contains("http"), schemeLabels.toString());
+        assertTrue(schemeLabels.contains("apiKey"), schemeLabels.toString());
+        assertTrue(schemeLabels.contains("oauth2"), schemeLabels.toString());
+    }
+
     @Test
     void hoverExplainsNoApiVocabularyAndSchemaDeclarations() {
         TextDocument document = doc("""

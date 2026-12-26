@@ -7,6 +7,7 @@ import com.intellij.execution.configurations.GeneralCommandLine;
 import com.intellij.openapi.project.Project;
 import com.intellij.openapi.vfs.VirtualFile;
 import com.intellij.platform.lsp.api.LspServerDescriptor;
+import com.intellij.platform.lsp.api.customization.LspDocumentColorSupport;
 import com.intellij.platform.lsp.api.customization.LspSemanticTokensSupport;
 
 /**
@@ -16,6 +17,7 @@ public class NlspLspServerDescriptor extends LspServerDescriptor {
 
     public static final String PRESENTABLE_NAME = "NLSP";
     private final LspSemanticTokensSupport semanticTokensSupport = new NlspSemanticTokensSupport();
+    private final LspDocumentColorSupport documentColorSupport = new LspDocumentColorSupport();
 
     public NlspLspServerDescriptor(Project project, VirtualFile root) {
         super(project, PRESENTABLE_NAME, root == null ? new VirtualFile[0] : new VirtualFile[]{root});
@@ -30,6 +32,11 @@ public class NlspLspServerDescriptor extends LspServerDescriptor {
     @Override
     public LspSemanticTokensSupport getLspSemanticTokensSupport() {
         return semanticTokensSupport;
+    }
+
+    @Override
+    public LspDocumentColorSupport getLspDocumentColorSupport() {
+        return documentColorSupport;
     }
 
     @Override

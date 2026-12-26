@@ -19,7 +19,7 @@ public class TsonLanguageServerProvider implements MultiMimeLanguageServerProvid
 
     @Override
     public Set<String> getMimeTypes() {
-        return Set.of(NutsLocator.MIME_TSON, NutsLocator.MIME_NTF, NutsLocator.MIME_MTF);
+        return Set.of(NutsLocator.MIME_TSON, NutsLocator.MIME_NTF, NutsLocator.MIME_MTF, NutsLocator.MIME_NTX);
     }
 
     @Override

@@ -1,9 +1,12 @@
 package net.thevpc.nlsp.tson;
 
 import net.thevpc.nuts.Nuts;
+import net.thevpc.nlsp.api.ColorInformation;
+import net.thevpc.nlsp.api.ColorValue;
 import net.thevpc.nlsp.api.Diagnostic;
 import net.thevpc.nlsp.api.DocumentSymbol;
 import net.thevpc.nlsp.api.FormattingOptions;
+import net.thevpc.nlsp.api.Position;
 import net.thevpc.nlsp.api.Range;
 import net.thevpc.nlsp.api.SemanticToken;
 import net.thevpc.nlsp.api.SymbolKind;
@@ -130,6 +133,23 @@ class TsonFormatSupportTest {
         List<SemanticToken> tokens = SUPPORT.semanticTokens(doc(text));
         assertSemantic(tokens, "class", Range.of(0, 0, 0, 4));
         assertSemantic(tokens, "struct", Range.of(1, 0, 1, 5));
+    }
+
+
+    @Test
+    void colorValuesExposeColorsAndHover() {
+        TextDocument document = doc("""
+                {
+                  color: "#ff8040"
+                  background-color: red
+                  label: "not a color"
+                }
+                """);
+        List<ColorInformation> colors = SUPPORT.documentColors(document);
+        assertEquals(2, colors.size(), colors.toString());
+        assertEquals(ColorValue.of(0xFF, 0x80, 0x40), colors.get(0).color());
+        assertEquals(ColorValue.of(255, 0, 0), colors.get(1).color());
+        assertTrue(SUPPORT.hover(document, Position.of(1, 12)).contents().contains("#FF8040"));
     }
 
     private static void assertSemantic(List<SemanticToken> tokens, String type, Range range) {

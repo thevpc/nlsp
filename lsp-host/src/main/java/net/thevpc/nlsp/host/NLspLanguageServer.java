@@ -112,7 +112,9 @@ public final class NLspLanguageServer implements LanguageServer, TextDocumentSer
         sync.setChange(TextDocumentSyncKind.Full);
         capabilities.setTextDocumentSync(sync);
         if (plugins.has(CompletionSupport.class)) {
-            capabilities.setCompletionProvider(new CompletionOptions());
+            CompletionOptions completion = new CompletionOptions();
+            completion.setTriggerCharacters(List.of("@", ".", ":", "$"));
+            capabilities.setCompletionProvider(completion);
         }
         if (plugins.has(HoverSupport.class)) {
             capabilities.setHoverProvider(true);

@@ -22,7 +22,7 @@ class NetBeansPluginTest {
 
     @Test
     void providerDeclaresAllSupportedMimeTypes() {
-        assertEquals(Set.of("text/x-tson", "text/x-ntf", "text/x-mtf"),
+        assertEquals(Set.of("text/x-tson", "text/x-ntf", "text/x-mtf", "text/x-ntx"),
                 new TsonLanguageServerProvider().getMimeTypes());
     }
 
@@ -67,6 +67,36 @@ class NetBeansPluginTest {
                 "markup.heading.ntf", "entity.name.function.decorator.ntf");
         assertGrammar("/net/thevpc/nlsp/nb/mtf.tmLanguage.json", "source.mtf",
                 "markup.bold.mtf", "entity.name.function.decorator.mtf");
+        assertGrammar("/net/thevpc/nlsp/nb/ntx.tmLanguage.json", "source.ntx",
+                "comment.block.ntx", "entity.name.type.ntx");
+    }
+
+
+    @Test
+    void colorScannerFindsNtfMtfAndNtxColors() {
+        List<NbColorScanner.Hint> ntf = NbColorScanner.scan(
+                "##:fxFF0000:red## and ##:bx00FF00:bg## and ##:red:named##", "text/x-ntf");
+        assertEquals(3, ntf.size(), String.valueOf(ntf.size()));
+        assertEquals(255, ntf.get(0).red);
+        assertEquals(0, ntf.get(0).green);
+        assertEquals(0, ntf.get(1).red);
+        assertEquals(255, ntf.get(1).green);
+        assertEquals(255, ntf.get(2).red);
+
+        List<NbColorScanner.Hint> mtf = NbColorScanner.scan(
+                "**##:f158:ansi##**", "text/x-mtf");
+        assertEquals(1, mtf.size());
+        assertEquals(0x99, mtf.get(0).red);
+        assertEquals(0xFF, mtf.get(0).green);
+
+        List<NbColorScanner.Hint> ntx = NbColorScanner.scan(
+                "color: red\nbackground-color: \"#112233\"\ntext(\"x\", color: \"#abc\")",
+                "text/x-ntx");
+        assertEquals(3, ntx.size(), String.valueOf(ntx.size()));
+        assertEquals(255, ntx.get(0).red);
+        assertEquals(0x11, ntx.get(1).red);
+        assertEquals(0x33, ntx.get(1).blue);
+        assertEquals(0xAA, ntx.get(2).red);
     }
 
     private static void assertGrammar(String resource, String scope, String... expected) throws Exception {
@@ -110,8 +140,12 @@ class NetBeansPluginTest {
             assertTrue(xml.contains("stringvalue=\"nuts\""), xml);
             assertTrue(xml.contains("text/x-ntf"), xml);
             assertTrue(xml.contains("text/x-mtf"), xml);
+            assertTrue(xml.contains("text/x-ntx"), xml);
             assertTrue(xml.contains("NtfDataObject"), xml);
             assertTrue(xml.contains("MtfDataObject"), xml);
+            assertTrue(xml.contains("NtxDataObject"), xml);
+            assertTrue(xml.contains("ColorPreviewHighlightsLayerFactory"), xml);
+            assertTrue(xml.contains("source.ntx"), xml);
         }
     }
 

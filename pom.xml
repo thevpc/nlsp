@@ -17,6 +17,7 @@
         <lsp4j.version>0.23.1</lsp4j.version>
         <nuts.api.version>1.2.0</nuts.api.version>
         <nuts.impl.version>1.2.0.0</nuts.impl.version>
+        <ntexup.version>1.2.0.0</ntexup.version>
         <junit.version>5.10.0</junit.version>
     </properties>
 
@@ -51,6 +52,16 @@
                 <groupId>net.thevpc.nuts</groupId>
                 <artifactId>nuts-runtime</artifactId>
                 <version>${nuts.impl.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>net.thevpc.ntexup</groupId>
+                <artifactId>ntexup-api</artifactId>
+                <version>${ntexup.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>net.thevpc.ntexup</groupId>
+                <artifactId>ntexup-engine</artifactId>
+                <version>${ntexup.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.junit.jupiter</groupId>

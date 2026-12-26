@@ -64,6 +64,7 @@ class HandshakeIntegrationTest {
             JsonObject capabilities = initResult.getAsJsonObject("capabilities");
             assertNotNull(capabilities);
             assertEquals(true, capabilities.get("hoverProvider").getAsBoolean());
+            assertEquals(true, capabilities.get("colorProvider").getAsBoolean());
             assertFalse(capabilities.has("completionProvider"), "unexpected completion capability");
             assertEquals("nlsp", initResult.getAsJsonObject("serverInfo").get("name").getAsString());
 
@@ -86,7 +87,25 @@ class HandshakeIntegrationTest {
             assertEquals("Dummy hover response",
                     hoverResult.getAsJsonObject("contents").get("value").getAsString());
 
-            JsonObject shutdownResponse = host.request(3, "shutdown", null);
+            JsonObject colorsResponse = host.request(3, "textDocument/documentColor", Map.of(
+                    "textDocument", Map.of("uri", "file:///tmp/sample.dummy")
+            ));
+            JsonObject colorResult = colorsResponse.getAsJsonArray("result").get(0).getAsJsonObject();
+            assertEquals(1.0, colorResult.getAsJsonObject("color").get("red").getAsDouble());
+            assertEquals(0.0, colorResult.getAsJsonObject("color").get("blue").getAsDouble());
+
+            JsonObject presentationResponse = host.request(4, "textDocument/colorPresentation", Map.of(
+                    "textDocument", Map.of("uri", "file:///tmp/sample.dummy"),
+                    "range", Map.of(
+                            "start", Map.of("line", 0, "character", 0),
+                            "end", Map.of("line", 0, "character", 1)),
+                    "color", Map.of("red", 1.0, "green", 0.0, "blue", 0.0, "alpha", 1.0)
+            ));
+            JsonObject presentation = presentationResponse.getAsJsonArray("result").get(0).getAsJsonObject();
+            assertEquals("dummy-red", presentation.get("label").getAsString());
+            assertEquals("r", presentation.getAsJsonObject("textEdit").get("newText").getAsString());
+
+            JsonObject shutdownResponse = host.request(5, "shutdown", null);
             assertTrue(shutdownResponse.has("result"));
             assertTrue(shutdownResponse.get("result").isJsonNull());
 

@@ -28,6 +28,14 @@
                 <attr name="position" intvalue="500"/>
                 <attr name="displayName" bundlevalue="net.thevpc.nlsp.nb.Bundle#MtfResolver"/>
             </file>
+            <file name="net-thevpc-nlsp-nb-NtxMimeResolver.xml">
+                <attr name="instanceCreate" methodvalue="org.openide.filesystems.MIMEResolver.create"/>
+                <attr name="instanceClass" stringvalue="org.openide.filesystems.MIMEResolver"/>
+                <attr name="mimeType" stringvalue="text/x-ntx"/>
+                <attr name="ext.0" stringvalue="ntx"/>
+                <attr name="position" intvalue="500"/>
+                <attr name="displayName" bundlevalue="net.thevpc.nlsp.nb.Bundle#NtxResolver"/>
+            </file>
         </folder>
     </folder>
     <folder name="Editors">
@@ -54,9 +62,50 @@
                     <attr name="instanceClass" stringvalue="net.thevpc.nlsp.nb.TsonLanguageServerProvider"/>
                     <attr name="instanceOf" stringvalue="org.netbeans.modules.lsp.client.spi.LanguageServerProvider"/>
                 </file>
+                <file name="net-thevpc-nlsp-nb-ColorPreviewHighlightsLayerFactory.instance">
+                    <attr name="instanceClass" stringvalue="net.thevpc.nlsp.nb.ColorPreviewHighlightsLayerFactory"/>
+                    <attr name="instanceOf" stringvalue="org.netbeans.spi.editor.highlighting.HighlightsLayerFactory"/>
+                </file>
                 <file name="tson.tmLanguage.json" url="nbresloc:/net/thevpc/nlsp/nb/tson.tmLanguage.json">
                     <attr name="textmate-grammar" stringvalue="source.tson"/>
                 </file>
+                <folder name="FontsColors">
+                    <folder name="NetBeans55">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="NetBeansEarth">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="FlatLafLight">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="NetBeans">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="CityLights">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-dark.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="BlueTheme">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-dark.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="FlatLafDark">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-dark.xml"/>
+                        </folder>
+                    </folder>
+                </folder>
             </folder>
             <folder name="x-ntf">
                 <folder name="MultiView">
@@ -80,9 +129,50 @@
                     <attr name="instanceClass" stringvalue="net.thevpc.nlsp.nb.TsonLanguageServerProvider"/>
                     <attr name="instanceOf" stringvalue="org.netbeans.modules.lsp.client.spi.LanguageServerProvider"/>
                 </file>
+                <file name="net-thevpc-nlsp-nb-ColorPreviewHighlightsLayerFactory.instance">
+                    <attr name="instanceClass" stringvalue="net.thevpc.nlsp.nb.ColorPreviewHighlightsLayerFactory"/>
+                    <attr name="instanceOf" stringvalue="org.netbeans.spi.editor.highlighting.HighlightsLayerFactory"/>
+                </file>
                 <file name="ntf.tmLanguage.json" url="nbresloc:/net/thevpc/nlsp/nb/ntf.tmLanguage.json">
                     <attr name="textmate-grammar" stringvalue="source.ntf"/>
                 </file>
+                <folder name="FontsColors">
+                    <folder name="NetBeans55">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="NetBeansEarth">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="FlatLafLight">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="NetBeans">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="CityLights">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-dark.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="BlueTheme">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-dark.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="FlatLafDark">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-dark.xml"/>
+                        </folder>
+                    </folder>
+                </folder>
             </folder>
             <folder name="x-mtf">
                 <folder name="MultiView">
@@ -106,9 +196,117 @@
                     <attr name="instanceClass" stringvalue="net.thevpc.nlsp.nb.TsonLanguageServerProvider"/>
                     <attr name="instanceOf" stringvalue="org.netbeans.modules.lsp.client.spi.LanguageServerProvider"/>
                 </file>
+                <file name="net-thevpc-nlsp-nb-ColorPreviewHighlightsLayerFactory.instance">
+                    <attr name="instanceClass" stringvalue="net.thevpc.nlsp.nb.ColorPreviewHighlightsLayerFactory"/>
+                    <attr name="instanceOf" stringvalue="org.netbeans.spi.editor.highlighting.HighlightsLayerFactory"/>
+                </file>
                 <file name="mtf.tmLanguage.json" url="nbresloc:/net/thevpc/nlsp/nb/mtf.tmLanguage.json">
                     <attr name="textmate-grammar" stringvalue="source.mtf"/>
                 </file>
+                <folder name="FontsColors">
+                    <folder name="NetBeans55">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="NetBeansEarth">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="FlatLafLight">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="NetBeans">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="CityLights">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-dark.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="BlueTheme">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-dark.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="FlatLafDark">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-dark.xml"/>
+                        </folder>
+                    </folder>
+                </folder>
+            </folder>
+            <folder name="x-ntx">
+                <folder name="MultiView">
+                    <file name="net-thevpc-nlsp-nb-NtxDataObject-createEditor.instance">
+                        <attr name="instanceCreate" methodvalue="org.netbeans.core.spi.multiview.MultiViewFactory.createMultiViewDescription"/>
+                        <attr name="instanceClass" stringvalue="org.netbeans.core.multiview.ContextAwareDescription"/>
+                        <attr name="class" stringvalue="net.thevpc.nlsp.nb.NtxDataObject"/>
+                        <attr name="displayName" bundlevalue="net.thevpc.nlsp.nb.Bundle#NtxSource"/>
+                        <attr name="preferredID" stringvalue="ntx.source"/>
+                        <attr name="persistenceType" intvalue="1"/>
+                        <attr name="position" intvalue="100"/>
+                        <attr name="method" stringvalue="createEditor"/>
+                        <attr name="sourceview" boolvalue="true"/>
+                    </file>
+                </folder>
+                <file name="net-thevpc-nlsp-nb-NtxEditorKit.instance">
+                    <attr name="instanceClass" stringvalue="net.thevpc.nlsp.nb.NtxEditorKit"/>
+                    <attr name="instanceOf" stringvalue="javax.swing.text.EditorKit"/>
+                </file>
+                <file name="net-thevpc-nlsp-nb-NtxLanguageServerProvider.instance">
+                    <attr name="instanceClass" stringvalue="net.thevpc.nlsp.nb.TsonLanguageServerProvider"/>
+                    <attr name="instanceOf" stringvalue="org.netbeans.modules.lsp.client.spi.LanguageServerProvider"/>
+                </file>
+                <file name="net-thevpc-nlsp-nb-ColorPreviewHighlightsLayerFactory.instance">
+                    <attr name="instanceClass" stringvalue="net.thevpc.nlsp.nb.ColorPreviewHighlightsLayerFactory"/>
+                    <attr name="instanceOf" stringvalue="org.netbeans.spi.editor.highlighting.HighlightsLayerFactory"/>
+                </file>
+                <file name="ntx.tmLanguage.json" url="nbresloc:/net/thevpc/nlsp/nb/ntx.tmLanguage.json">
+                    <attr name="textmate-grammar" stringvalue="source.ntx"/>
+                </file>
+                <folder name="FontsColors">
+                    <folder name="NetBeans55">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="NetBeansEarth">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="FlatLafLight">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="NetBeans">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="CityLights">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-dark.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="BlueTheme">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-dark.xml"/>
+                        </folder>
+                    </folder>
+                    <folder name="FlatLafDark">
+                        <folder name="Defaults">
+                            <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-dark.xml"/>
+                        </folder>
+                    </folder>
+                </folder>
             </folder>
         </folder>
     </folder>
@@ -147,47 +345,15 @@
                     </file>
                 </folder>
             </folder>
-        </folder>
-    </folder>
-    <folder name="Editors">
-        <folder name="text">
-            <folder name="x-tson">
-                <folder name="FontsColors">
-            <folder name="NetBeans55">
-                <folder name="Defaults">
-                    <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
-                </folder>
-            </folder>
-            <folder name="NetBeansEarth">
-                <folder name="Defaults">
-                    <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
-                </folder>
-            </folder>
-            <folder name="FlatLafLight">
-                <folder name="Defaults">
-                    <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
-                </folder>
-            </folder>
-            <folder name="NetBeans">
-                <folder name="Defaults">
-                    <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
-                </folder>
-            </folder>
-            <folder name="CityLights">
-                <folder name="Defaults">
-                    <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-dark.xml"/>
-                </folder>
-            </folder>
-            <folder name="BlueTheme">
-                <folder name="Defaults">
-                    <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-dark.xml"/>
-                </folder>
-            </folder>
-            <folder name="FlatLafDark">
-                <folder name="Defaults">
-                    <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-dark.xml"/>
-                </folder>
-            </folder>
+            <folder name="x-ntx">
+                <folder name="Factories">
+                    <file name="net-thevpc-nlsp-nb-NtxDataObject.instance">
+                        <attr name="position" intvalue="300"/>
+                        <attr name="displayName" bundlevalue="net.thevpc.nlsp.nb.Bundle#NtxLoader"/>
+                        <attr name="instanceCreate" methodvalue="org.openide.loaders.DataLoaderPool.factory"/>
+                        <attr name="dataObjectClass" stringvalue="net.thevpc.nlsp.nb.NtxDataObject"/>
+                        <attr name="mimeType" stringvalue="text/x-ntx"/>
+                    </file>
                 </folder>
             </folder>
         </folder>

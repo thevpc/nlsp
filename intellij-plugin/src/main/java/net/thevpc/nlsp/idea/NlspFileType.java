@@ -25,7 +25,7 @@ public final class NlspFileType extends LanguageFileType {
 
     @Override
     public String getDescription() {
-        return "NLSP text file (TSON, Nuts descriptor, NoAPI, NTF, MTF)";
+        return "NLSP text file (TSON, Nuts descriptor, NoAPI, NTF, MTF, NTexup, Hadra)";
     }
 
     @Override

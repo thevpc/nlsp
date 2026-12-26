@@ -43,9 +43,20 @@ final class NoApiVocabulary {
     static final String CONTEXT_SCHEMA = "schema";
     static final String CONTEXT_SECURITY = "security";
     static final String CONTEXT_MEDIA = "media";
+    static final String CONTEXT_COMPONENT = "component";
+    static final String CONTEXT_HEADER = "header";
+    static final String CONTEXT_RESPONSE = "response";
+    static final String CONTEXT_REQUEST_BODY = "requestBody";
+    static final String CONTEXT_SECURITY_SCHEME = "securityScheme";
+    static final String CONTEXT_SERVER = "server";
+    static final String CONTEXT_CONTACT = "contact";
+    static final String CONTEXT_CHANGE = "change";
+    static final String CONTEXT_EXAMPLE = "example";
+    static final String CONTEXT_LINK = "link";
 
     private static final Map<String, Entry> BY_LABEL = new LinkedHashMap<>();
     private static final Map<String, Set<String>> CONTEXTS = new LinkedHashMap<>();
+    private static final Set<String> ALL_ANNOTATIONS = new LinkedHashSet<>();
 
     static {
         // Root document layout
@@ -224,6 +235,146 @@ final class NoApiVocabulary {
         add(CONTEXT_MEDIA, "form", "form-urlencoded", CompletionItemKind.CONSTANT, "Media type shorthand for `application/x-www-form-urlencoded`.");
         add(CONTEXT_MEDIA, "multipart", "multipart/form-data", CompletionItemKind.CONSTANT, "Media type shorthand for `multipart/form-data`.");
         add(CONTEXT_MEDIA, "binary", "binary octet-stream", CompletionItemKind.CONSTANT, "Media type shorthand for `application/octet-stream`.");
+
+        // Complete condensed-TSON / OpenAPI specification vocabulary.
+        add(CONTEXT_ROOT, "openapi", "OpenAPI version", CompletionItemKind.PROPERTY,
+                "Plain OpenAPI version pair; equivalent to `@openapi(\"3.0.0\")`.");
+        add(CONTEXT_INFO, "termsOfService", "terms of service URL", CompletionItemKind.PROPERTY,
+                "URL to the Terms of Service for the API.");
+        add(CONTEXT_INFO, "contact", "contact object", CompletionItemKind.PROPERTY,
+                "Contact object with `name`, `url` and `email`.");
+        add(CONTEXT_INFO, "license", "license object", CompletionItemKind.PROPERTY,
+                "License object with `name` and optional `url` / `identifier`.");
+
+        add(CONTEXT_CONTACT, "name", "contact name", CompletionItemKind.PROPERTY, "Contact person or organization name.");
+        add(CONTEXT_CONTACT, "url", "contact URL", CompletionItemKind.PROPERTY, "Contact URL.");
+        add(CONTEXT_CONTACT, "email", "contact email", CompletionItemKind.PROPERTY, "Contact email address.");
+
+        for (String field : new String[]{"date", "version", "title", "observations", "details"}) {
+            add(CONTEXT_CHANGE, field, "changelog " + field, CompletionItemKind.PROPERTY,
+                    "Field of a NoAPI `info.changes` entry: `" + field + "`.");
+        }
+
+        // Operation / path members.
+        add(CONTEXT_PATHS, "TRACE", "TRACE operation", CompletionItemKind.METHOD,
+                "Condensed operation head: `TRACE(\"/path\") { … }`.");
+        for (String field : new String[]{"summary", "description", "parameters", "enabled", "deprecated"}) {
+            add(CONTEXT_PATHS, field, "path item " + field, CompletionItemKind.PROPERTY,
+                    "Path-level OpenAPI member `" + field + "`; copied into each operation.");
+        }
+        for (String field : new String[]{"operationId", "deprecated", "callbacks", "externalDocs"}) {
+            add(CONTEXT_OPERATION, field, "operation " + field, CompletionItemKind.PROPERTY,
+                    "Operation Object member `" + field + "`.");
+        }
+
+        // Input location annotations and parameter members.
+        add(CONTEXT_PARAMETER, "@param", "auto parameter location", CompletionItemKind.KEYWORD,
+                "Input location annotation: `path` when `{name}` is in the path template, otherwise `query`.");
+        add(CONTEXT_PARAMETER, "@body", "request body parameter", CompletionItemKind.KEYWORD,
+                "Input location annotation for the request body / body parameter.");
+        add(CONTEXT_PARAMETER, "example", "parameter example", CompletionItemKind.PROPERTY,
+                "Example value for the parameter.");
+        add(CONTEXT_PARAMETER, "examples", "parameter examples", CompletionItemKind.PROPERTY,
+                "Named examples map for the parameter.");
+
+        // Schema annotations and keywords.
+        add(CONTEXT_SCHEMA, "@raw", "verbatim schema", CompletionItemKind.KEYWORD,
+                "Marks a schema declaration body as a verbatim plain OpenAPI schema (for `allOf`/`oneOf`/`anyOf`/…).");
+        for (String field : new String[]{
+                "title", "default", "multipleOf", "exclusiveMinimum", "exclusiveMaximum",
+                "minItems", "maxItems", "uniqueItems", "minProperties", "maxProperties",
+                "additionalProperties", "readOnly", "writeOnly", "deprecated", "examples",
+                "allOf", "oneOf", "anyOf", "not", "discriminator", "xml", "externalDocs",
+                "const", "contentEncoding", "contentMediaType", "$schema",
+                "unevaluatedProperties", "propertyNames", "dependentRequired", "if", "then", "else"}) {
+            add(CONTEXT_SCHEMA, field, "schema " + field, CompletionItemKind.PROPERTY,
+                    "OpenAPI schema keyword `" + field + "`.");
+        }
+
+        // All media shorthand aliases accepted by condensed TSON.
+        for (String field : new String[]{"yml", "html", "xls", "xlsx", "doc", "docx", "zip"}) {
+            add(CONTEXT_MEDIA, field, "media type shorthand", CompletionItemKind.CONSTANT,
+                    "Media type shorthand `" + field + "` accepted in request/response heads.");
+        }
+
+        // Component sections and component-specific heads.
+        for (String field : new String[]{
+                "schemas", "responses", "parameters", "examples", "requestBodies",
+                "headers", "securitySchemes", "links", "callbacks"}) {
+            add(CONTEXT_COMPONENT, field, "components." + field, CompletionItemKind.PROPERTY,
+                    "Reusable OpenAPI component section `components." + field + "`.");
+        }
+        for (String field : new String[]{"http", "apiKey", "openIdConnect", "oauth2"}) {
+            add(CONTEXT_SECURITY_SCHEME, field, "security scheme head", CompletionItemKind.CLASS,
+                    "Condensed security scheme head `" + field + "(...)`.");
+        }
+        for (String field : new String[]{
+                "type", "in", "name", "scheme", "bearerFormat", "flows", "description",
+                "header", "query", "cookie", "url", "bearer", "basic", "digest"}) {
+            add(CONTEXT_SECURITY_SCHEME, field, "security scheme member", CompletionItemKind.PROPERTY,
+                    "Security scheme argument/member `" + field + "`.");
+        }
+        for (String field : new String[]{
+                "string", "number", "integer", "boolean", "object", "array", "enum",
+                "timestamp", "datetime", "description", "example", "examples", "schema"}) {
+            add(CONTEXT_HEADER, field, "header member / annotation", CompletionItemKind.PROPERTY,
+                    "Header component head or member `" + field + "`.");
+        }
+        for (String field : new String[]{
+                "description", "example", "examples", "headers", "links", "content",
+                "json", "xml", "text", "tson", "yaml", "yml", "csv", "html", "pdf",
+                "xls", "xlsx", "doc", "docx", "zip", "form", "multipart", "binary"}) {
+            add(CONTEXT_RESPONSE, field, "response attribute/media", CompletionItemKind.PROPERTY,
+                    "Response attribute or media shorthand `" + field + "`.");
+        }
+        for (String field : new String[]{
+                "description", "required", "content", "example", "examples", "headers",
+                "json", "xml", "text", "tson", "yaml", "yml", "csv", "html", "pdf",
+                "xls", "xlsx", "doc", "docx", "zip", "form", "multipart", "binary"}) {
+            add(CONTEXT_REQUEST_BODY, field, "request body attribute/media", CompletionItemKind.PROPERTY,
+                    "Request body attribute or media shorthand `" + field + "`.");
+        }
+        add(CONTEXT_SERVER, "url", "server URL head", CompletionItemKind.FUNCTION,
+                "Condensed server head: `url(\"https://example.com\", description: \"...\")`.");
+        add(CONTEXT_SERVER, "description", "server description", CompletionItemKind.PROPERTY, "Server description.");
+        add(CONTEXT_SERVER, "variables", "server variables", CompletionItemKind.PROPERTY, "Server variables map.");
+        add(CONTEXT_EXAMPLE, "summary", "example summary", CompletionItemKind.PROPERTY, "Example summary.");
+        add(CONTEXT_EXAMPLE, "description", "example description", CompletionItemKind.PROPERTY, "Example description.");
+        add(CONTEXT_EXAMPLE, "value", "example value", CompletionItemKind.PROPERTY, "Embedded example value.");
+        add(CONTEXT_EXAMPLE, "externalValue", "external example URL", CompletionItemKind.PROPERTY,
+                "URL pointing to an external example value.");
+        add(CONTEXT_LINK, "operationId", "link operationId", CompletionItemKind.PROPERTY, "Target operation id.");
+        add(CONTEXT_LINK, "operationRef", "link operationRef", CompletionItemKind.PROPERTY, "Target operation reference.");
+        add(CONTEXT_LINK, "parameters", "link parameters", CompletionItemKind.PROPERTY, "Link parameters map.");
+        add(CONTEXT_LINK, "requestBody", "link request body", CompletionItemKind.PROPERTY, "Link request body expression.");
+        add(CONTEXT_LINK, "description", "link description", CompletionItemKind.PROPERTY, "Link description.");
+        add(CONTEXT_LINK, "server", "link server", CompletionItemKind.PROPERTY, "Link server override.");
+
+        // Attributes that may accompany media shorthand inside in/out heads.
+        for (String field : new String[]{"description", "example", "examples", "required", "headers", "links", "content"}) {
+            add(CONTEXT_MEDIA, field, "media attribute", CompletionItemKind.PROPERTY,
+                    "Attribute of a request/response media head: `" + field + "`.");
+        }
+
+        // Parameter/operation/header annotation catalog.
+        for (String field : new String[]{
+                "@description", "@example", "@deprecated", "@required", "@metadata", "@raw"}) {
+            add(CONTEXT_HEADER, field, "header annotation", CompletionItemKind.KEYWORD,
+                    "NoAPI annotation `" + field + "` accepted on header declarations.");
+        }
+        for (String field : new String[]{
+                "@path", "@query", "@header", "@cookie", "@param", "@body",
+                "@required", "@deprecated", "@description", "@example"}) {
+            add(CONTEXT_OPERATION, field, "operation parameter annotation", CompletionItemKind.KEYWORD,
+                    "NoAPI annotation `" + field + "` accepted on operation members.");
+        }
+        for (String field : new String[]{
+                "@summary", "@description", "@operationId", "@tags", "@deprecated",
+                "@enabled", "@security"}) {
+            add(CONTEXT_OPERATION, field, "operation annotation", CompletionItemKind.KEYWORD,
+                    "NoAPI operation annotation `" + field + "`.");
+        }
+
     }
 
     private NoApiVocabulary() {
@@ -232,6 +383,9 @@ final class NoApiVocabulary {
     private static void add(String context, String label, String detail, CompletionItemKind kind, String doc) {
         BY_LABEL.putIfAbsent(label, new Entry(label, detail, kind, doc));
         CONTEXTS.computeIfAbsent(context, k -> new LinkedHashSet<>()).add(label);
+        if (label != null && label.startsWith("@")) {
+            ALL_ANNOTATIONS.add(label);
+        }
     }
 
     static Entry lookup(String label) {
@@ -242,7 +396,7 @@ final class NoApiVocabulary {
         if (e != null) {
             return e;
         }
-        for (String method : new String[]{"GET", "POST", "PUT", "DELETE", "PATCH", "HEAD", "OPTIONS"}) {
+        for (String method : new String[]{"GET", "POST", "PUT", "DELETE", "PATCH", "HEAD", "OPTIONS", "TRACE"}) {
             if (method.equalsIgnoreCase(label)) {
                 return BY_LABEL.get(method);
             }
@@ -255,42 +409,74 @@ final class NoApiVocabulary {
         if (keys.isEmpty()) {
             return CONTEXT_ROOT;
         }
-        boolean inPaths = false;
-        boolean inComponents = false;
-        boolean inParameter = false;
-        for (String key : keys) {
-            if ("paths".equals(key)) {
-                inPaths = true;
-            }
-            if ("components".equals(key)) {
-                inComponents = true;
-            }
-            if ("parameters".equals(key)) {
-                inParameter = true;
-            }
-        }
         String last = keys.get(keys.size() - 1);
-        if (inParameter) {
+        boolean inPaths = keys.contains("paths");
+        boolean inComponents = keys.contains("components");
+        if (keys.contains("parameters") && !keys.contains("schemas")) {
             return CONTEXT_PARAMETER;
         }
-        if (isMethod(last) || (inPaths && !"paths".equals(last) && !last.isEmpty())) {
-            return CONTEXT_OPERATION;
-        }
         if (inPaths) {
+            if (isMethod(last) || (!"paths".equals(last) && !last.isEmpty())) {
+                return CONTEXT_OPERATION;
+            }
             return CONTEXT_PATHS;
         }
-        if ("info".equals(last)) {
+        if (inComponents) {
+            int ci = keys.indexOf("components");
+            String section = ci >= 0 && ci + 1 < keys.size() ? keys.get(ci + 1) : "";
+            switch (section) {
+                case "schemas":
+                    if (last.equals("parameters")) {
+                        return CONTEXT_PARAMETER;
+                    }
+                    return CONTEXT_SCHEMA;
+                case "parameters":
+                    return CONTEXT_PARAMETER;
+                case "headers":
+                    return CONTEXT_HEADER;
+                case "securitySchemes":
+                    return CONTEXT_SECURITY_SCHEME;
+                case "responses":
+                    return CONTEXT_RESPONSE;
+                case "requestBodies":
+                    return CONTEXT_REQUEST_BODY;
+                case "examples":
+                    return CONTEXT_EXAMPLE;
+                case "links":
+                    return CONTEXT_LINK;
+                default:
+                    return CONTEXT_COMPONENT;
+            }
+        }
+        if (keys.contains("info")) {
+            if ("contact".equals(last)) {
+                return CONTEXT_CONTACT;
+            }
+            if ("changes".equals(last)) {
+                return CONTEXT_CHANGE;
+            }
             return CONTEXT_INFO;
+        }
+        if ("contact".equals(last)) {
+            return CONTEXT_CONTACT;
+        }
+        if ("changes".equals(last)) {
+            return CONTEXT_CHANGE;
+        }
+        if (keys.contains("servers") || "url".equals(last)) {
+            return CONTEXT_SERVER;
         }
         if ("security".equals(last)) {
             return CONTEXT_SECURITY;
         }
-        if (inComponents || "schemas".equals(last) || "properties".equals(last)
-                || "object".equals(last) || "items".equals(last) || "schema".equals(last)) {
-            return CONTEXT_SCHEMA;
-        }
         if ("paths".equals(last)) {
             return CONTEXT_PATHS;
+        }
+        if ("components".equals(last)) {
+            return CONTEXT_COMPONENT;
+        }
+        if ("info".equals(last)) {
+            return CONTEXT_INFO;
         }
         return CONTEXT_ROOT;
     }
@@ -299,12 +485,17 @@ final class NoApiVocabulary {
         Set<String> labels = new LinkedHashSet<>();
         addContext(labels, context);
         if (prefix != null && prefix.startsWith("@")) {
-            for (String key : new String[]{CONTEXT_PATHS, CONTEXT_OPERATION, CONTEXT_PARAMETER, CONTEXT_SCHEMA}) {
-                addContext(labels, key);
-            }
-        } else if ((prefix == null || prefix.isEmpty()) && (CONTEXT_PATHS.equals(context) || CONTEXT_OPERATION.equals(context))) {
+            // Show every annotation defined by the NoAPI spec, context-specific
+            // entries first, then the remaining annotations.
+            labels.addAll(ALL_ANNOTATIONS);
+        } else if ((prefix == null || prefix.isEmpty())
+                && (CONTEXT_PATHS.equals(context) || CONTEXT_OPERATION.equals(context))) {
             addContext(labels, CONTEXT_PATHS);
             addContext(labels, CONTEXT_OPERATION);
+        } else if ((prefix == null || prefix.isEmpty())
+                && (CONTEXT_SCHEMA.equals(context) || CONTEXT_PARAMETER.equals(context))) {
+            addContext(labels, CONTEXT_SCHEMA);
+            addContext(labels, CONTEXT_PARAMETER);
         }
         String lowerPrefix = TsonTextSupport.lower(prefix);
         List<CompletionItem> result = new ArrayList<>();
@@ -335,7 +526,7 @@ final class NoApiVocabulary {
             return false;
         }
         return switch (name.toUpperCase()) {
-            case "GET", "POST", "PUT", "DELETE", "PATCH", "HEAD", "OPTIONS" -> true;
+            case "GET", "POST", "PUT", "DELETE", "PATCH", "HEAD", "OPTIONS", "TRACE" -> true;
             default -> false;
         };
     }

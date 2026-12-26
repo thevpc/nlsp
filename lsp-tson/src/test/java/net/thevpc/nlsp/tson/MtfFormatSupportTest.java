@@ -1,7 +1,11 @@
 package net.thevpc.nlsp.tson;
 
+import net.thevpc.nlsp.api.ColorInformation;
+import net.thevpc.nlsp.api.ColorValue;
 import net.thevpc.nlsp.api.Diagnostic;
 import net.thevpc.nlsp.api.DiagnosticSeverity;
+import net.thevpc.nlsp.api.Hover;
+import net.thevpc.nlsp.api.Position;
 import net.thevpc.nlsp.api.Range;
 import net.thevpc.nlsp.api.SemanticToken;
 import net.thevpc.nlsp.api.TextDocument;
@@ -12,6 +16,7 @@ import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class MtfFormatSupportTest {
@@ -132,6 +137,19 @@ class MtfFormatSupportTest {
         token(tokens, "operator", Range.of(0, 25, 0, 27));
         assertTrue(tokens.stream().noneMatch(t -> t.type().equals("emphasis")
                 || t.type().equals("strong") || t.type().equals("string")));
+    }
+
+
+    @Test
+    void colorStylesExposeColorsAndHover() {
+        TextDocument document = doc("**##:fx123456:accent##** and ##:backgroundxddeeff:bg##\n");
+        List<ColorInformation> colors = SUPPORT.documentColors(document);
+        assertEquals(2, colors.size(), colors.toString());
+        assertEquals(ColorValue.of(0x12, 0x34, 0x56), colors.get(0).color());
+        assertEquals(ColorValue.of(0xDD, 0xEE, 0xFF), colors.get(1).color());
+        Hover hover = SUPPORT.hover(document, Position.of(0, 9));
+        assertNotNull(hover);
+        assertTrue(hover.contents().contains("#123456"), hover.contents());
     }
 
     @Test

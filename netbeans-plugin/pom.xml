@@ -10,7 +10,7 @@
     </parent>
     <artifactId>netbeans-plugin</artifactId>
     <name>NLSP NetBeans Plugin</name>
-    <description>NetBeans support for TSON through the NLSP language server</description>
+    <description>NetBeans support for TSON, NTF, MTF and NTexup through the NLSP language server</description>
     <packaging>nbm</packaging>
 
     <properties>

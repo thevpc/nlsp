@@ -82,6 +82,9 @@ final class LspConversions {
         if (item.documentation() != null) {
             result.setDocumentation(item.documentation());
         }
+        if (item.textEdit() != null) {
+            result.setTextEdit(org.eclipse.lsp4j.jsonrpc.messages.Either.forLeft(toLsp(item.textEdit())));
+        }
         return result;
     }
 

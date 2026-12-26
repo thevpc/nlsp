@@ -10,7 +10,7 @@
     </parent>
     <artifactId>lsp-tson</artifactId>
     <name>NLSP TSON Language Support</name>
-    <description>TSON, Nuts descriptors, NTF and MTF language support for NLSP</description>
+    <description>TSON, Nuts descriptors, NTF, MTF and NTexup language support for NLSP</description>
 
     <dependencies>
         <dependency>
@@ -27,6 +27,14 @@
             <groupId>net.thevpc.nuts</groupId>
             <artifactId>nuts-runtime</artifactId>
             <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>net.thevpc.ntexup</groupId>
+            <artifactId>ntexup-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.thevpc.ntexup</groupId>
+            <artifactId>ntexup-engine</artifactId>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>

@@ -10,7 +10,7 @@
     </parent>
     <artifactId>intellij-plugin</artifactId>
     <name>NLSP IntelliJ Plugin</name>
-    <description>IntelliJ support for TSON, Nuts descriptors, NoAPI, NTF and MTF through the NLSP language server</description>
+    <description>IntelliJ support for TSON, Nuts descriptors, NoAPI, NTF, MTF and NTexup through the NLSP language server</description>
     <packaging>jar</packaging>
 
     <properties>

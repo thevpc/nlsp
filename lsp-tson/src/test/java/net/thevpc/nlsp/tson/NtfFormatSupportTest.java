@@ -1,8 +1,14 @@
 package net.thevpc.nlsp.tson;
 
+import net.thevpc.nlsp.api.ColorInformation;
+import net.thevpc.nlsp.api.ColorPresentation;
+import net.thevpc.nlsp.api.ColorValue;
 import net.thevpc.nlsp.api.Diagnostic;
 import net.thevpc.nlsp.api.DiagnosticSeverity;
+import net.thevpc.nlsp.api.Hover;
+import net.thevpc.nlsp.api.Position;
 import net.thevpc.nlsp.api.Range;
+import net.thevpc.nlsp.api.TextEdit;
 import net.thevpc.nlsp.api.SemanticToken;
 import net.thevpc.nlsp.api.TextDocument;
 import org.junit.jupiter.api.Test;
@@ -131,6 +137,36 @@ class NtfFormatSupportTest {
         token(tokens, "type", Range.of(2, 3, 2, 5));
         token(tokens, "string", Range.of(2, 5, 2, 13));
         token(tokens, "operator", Range.of(2, 13, 2, 16));
+    }
+
+
+    @Test
+    void colorStylesExposeColorsHoverAndPresentations() {
+        String text = """
+                ##:fxFF0000:red##
+                ##:bx00FF00:green bg##
+                ##:f158:ansi##
+                ##:red:named##
+                """;
+        TextDocument document = doc(text);
+        List<ColorInformation> colors = SUPPORT.documentColors(document);
+        assertEquals(4, colors.size(), colors.toString());
+        assertEquals(Range.of(0, 3, 0, 11), colors.get(0).range());
+        assertEquals(ColorValue.of(255, 0, 0), colors.get(0).color());
+        assertEquals(Range.of(1, 3, 1, 11), colors.get(1).range());
+        assertEquals(ColorValue.of(0, 255, 0), colors.get(1).color());
+        assertEquals(ColorValue.of(0x99, 0xFF, 0xCC), colors.get(2).color());
+        assertEquals(Range.of(3, 3, 3, 6), colors.get(3).range());
+        assertEquals(ColorValue.of(255, 0, 0), colors.get(3).color());
+
+        Hover hover = SUPPORT.hover(document, Position.of(0, 5));
+        assertNotNull(hover);
+        assertTrue(hover.contents().contains("#FF0000"), hover.contents());
+
+        List<ColorPresentation> fg = SUPPORT.colorPresentations(document, colors.get(0).range(), colors.get(0).color());
+        assertEquals(List.of(new ColorPresentation("#FF0000", new TextEdit(colors.get(0).range(), "fxFF0000"))), fg);
+        List<ColorPresentation> bg = SUPPORT.colorPresentations(document, colors.get(1).range(), colors.get(1).color());
+        assertEquals("bx00FF00", bg.get(0).textEdit().newText());
     }
 
     @Test
