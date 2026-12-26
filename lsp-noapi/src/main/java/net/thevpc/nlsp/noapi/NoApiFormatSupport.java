@@ -2,11 +2,13 @@ package net.thevpc.nlsp.noapi;
 
 import net.thevpc.nlsp.api.CompletionItem;
 import net.thevpc.nlsp.api.CompletionSupport;
+import net.thevpc.nlsp.api.DefinitionSupport;
 import net.thevpc.nlsp.api.Diagnostic;
 import net.thevpc.nlsp.api.DiagnosticSeverity;
 import net.thevpc.nlsp.api.FormatSupport;
 import net.thevpc.nlsp.api.Hover;
 import net.thevpc.nlsp.api.HoverSupport;
+import net.thevpc.nlsp.api.Location;
 import net.thevpc.nlsp.api.Position;
 import net.thevpc.nlsp.api.Range;
 import net.thevpc.nlsp.api.TextDocument;
@@ -30,7 +32,8 @@ import java.util.List;
  * NoAPI condensed TSON support: schema validation, completion and hover on top of
  * plain TSON. NoAPI documents are recognized by the {@code *.noapi.tson} suffix.
  */
-public class NoApiFormatSupport implements FormatSupport, CompletionSupport, HoverSupport {
+public class NoApiFormatSupport implements FormatSupport, CompletionSupport, HoverSupport,
+        DefinitionSupport {
 
     public static final String MIME_OR_LANGUAGE = "noapi";
     public static final String FILE_PATTERN = "*.noapi.tson";
@@ -42,7 +45,7 @@ public class NoApiFormatSupport implements FormatSupport, CompletionSupport, Hov
 
     @Override
     public List<String> filePatterns() {
-        return List.of(FILE_PATTERN);
+        return List.of(FILE_PATTERN, "*.tson");
     }
 
     @Override
@@ -53,7 +56,7 @@ public class NoApiFormatSupport implements FormatSupport, CompletionSupport, Hov
     @Override
     public List<Diagnostic> diagnose(TextDocument document) {
         String text = document.text();
-        if (text == null || text.isBlank()) {
+        if (text == null || text.isBlank() || !isNoApiDocument(document)) {
             return Collections.emptyList();
         }
         NElement parsed;
@@ -116,6 +119,9 @@ public class NoApiFormatSupport implements FormatSupport, CompletionSupport, Hov
 
     @Override
     public List<CompletionItem> complete(TextDocument document, Position position) {
+        if (!isNoApiDocument(document)) {
+            return Collections.emptyList();
+        }
         String text = document.text();
         int offset = document.offsetAt(position);
         String prefix = wordPrefix(text, offset);
@@ -159,6 +165,9 @@ public class NoApiFormatSupport implements FormatSupport, CompletionSupport, Hov
 
     @Override
     public Hover hover(TextDocument document, Position position) {
+        if (!isNoApiDocument(document)) {
+            return null;
+        }
         String text = document.text();
         int offset = document.offsetAt(position);
         String refSchema = TsonTextSupport.referenceSchemaNameAt(text, offset);
@@ -189,6 +198,92 @@ public class NoApiFormatSupport implements FormatSupport, CompletionSupport, Hov
             }
         }
         return null;
+    }
+
+    @Override
+    public List<Location> definition(TextDocument document, Position position) {
+        if (!isNoApiDocument(document) || position == null) {
+            return Collections.emptyList();
+        }
+        String text = document.text();
+        int offset = document.offsetAt(position);
+        String target = TsonTextSupport.referenceSchemaNameAt(text, offset);
+        if (target == null) {
+            String word = TsonTextSupport.wordAt(text, offset);
+            if (word.isEmpty() || !word.matches("[A-Za-z_$][A-Za-z0-9_.$-]*")) {
+                return Collections.emptyList();
+            }
+            target = word;
+        }
+        Range range = TsonTextSupport.schemaDeclarationRange(document, target);
+        if (range == null) {
+            return Collections.emptyList();
+        }
+        return List.of(new Location(document.uri(), range));
+    }
+
+    /**
+     * A `.noapi.tson` file is always NoAPI; a plain `.tson` file is treated as
+     * OpenAPI/NoAPI when its root shape or annotations declare it
+     * (`@openapi`, `openapi`, `info`, `paths`, `components`, ...).
+     */
+    static boolean isNoApiDocument(TextDocument document) {
+        if (document == null) {
+            return false;
+        }
+        if ("noapi".equals(document.languageId())) {
+            return true;
+        }
+        String fileName = fileName(document.uri());
+        if (fileName.endsWith(".noapi.tson") || fileName.endsWith(".config.tson")) {
+            return true;
+        }
+        if (!fileName.endsWith(".tson")) {
+            return false;
+        }
+        return looksLikeOpenApiTson(document.text());
+    }
+
+    private static boolean looksLikeOpenApiTson(String text) {
+        if (text == null || text.isBlank()) {
+            return false;
+        }
+        try {
+            List<net.thevpc.nuts.runtime.standalone.format.tson.parser.NElementTokenImpl> tokens
+                    = TsonTextSupport.tokens(text);
+            int depth = 0;
+            for (int i = 0; i < tokens.size(); i++) {
+                net.thevpc.nuts.runtime.standalone.format.tson.parser.NElementTokenImpl token = tokens.get(i);
+                switch (token.type()) {
+                    case LBRACE:
+                    case LBRACK:
+                    case LPAREN:
+                        depth++;
+                        break;
+                    case RBRACE:
+                    case RBRACK:
+                    case RPAREN:
+                        depth = Math.max(0, depth - 1);
+                        break;
+                    case NAME:
+                        if (depth == 0) {
+                            String name = TsonTextSupport.tokenText(token);
+                            if ("openapi".equals(name) || "openapi-config".equals(name)
+                                    || "info".equals(name) || "paths".equals(name)
+                                    || "components".equals(name) || "servers".equals(name)
+                                    || "tags".equals(name) || "security".equals(name)) {
+                                return true;
+                            }
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            }
+        } catch (Throwable ignored) {
+            return false;
+        }
+        return false;
     }
 
     private static String fileName(String uri) {

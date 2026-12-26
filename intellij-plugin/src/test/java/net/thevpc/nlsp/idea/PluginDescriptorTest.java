@@ -26,6 +26,15 @@ class PluginDescriptorTest {
     }
 
     @Test
+    void semanticTokensSupportMapsTsonAndHadraCategories() {
+        NlspSemanticTokensSupport support = new NlspSemanticTokensSupport();
+        assertTrue(support.getTokenTypes().contains("boolean"));
+        assertTrue(support.getTokenTypes().contains("separator"));
+        assertTrue(support.getTokenTypes().contains("property"));
+        assertTrue(support.getTokenTypes().contains("struct"));
+    }
+
+    @Test
     void pluginClassesArePresent() {
         assertNotNull(getClass().getResource("/net/thevpc/nlsp/idea/NlspLspServerSupportProvider.class"));
         assertNotNull(getClass().getResource("/net/thevpc/nlsp/idea/NlspLspServerDescriptor.class"));

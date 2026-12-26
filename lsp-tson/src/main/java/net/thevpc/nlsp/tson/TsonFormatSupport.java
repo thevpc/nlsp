@@ -7,6 +7,8 @@ import net.thevpc.nlsp.api.FormatSupport;
 import net.thevpc.nlsp.api.FormattingOptions;
 import net.thevpc.nlsp.api.FormattingSupport;
 import net.thevpc.nlsp.api.Range;
+import net.thevpc.nlsp.api.SemanticToken;
+import net.thevpc.nlsp.api.SemanticTokensSupport;
 import net.thevpc.nlsp.api.SymbolSupport;
 import net.thevpc.nlsp.api.TextDocument;
 import net.thevpc.nlsp.api.TextEdit;
@@ -21,7 +23,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class TsonFormatSupport implements FormatSupport, SymbolSupport, FormattingSupport {
+public class TsonFormatSupport implements FormatSupport, SymbolSupport, FormattingSupport, SemanticTokensSupport {
 
     @Override
     public List<String> languageIds() {
@@ -76,6 +78,18 @@ public class TsonFormatSupport implements FormatSupport, SymbolSupport, Formatti
         }
         String message = String.valueOf(diagnostic.message());
         return new Diagnostic(range, DiagnosticSeverity.ERROR, "tson.syntax", "nlsp-tson", message);
+    }
+
+    @Override
+    public List<SemanticToken> semanticTokens(TextDocument document) {
+        if (document == null || document.text() == null || document.text().isBlank()) {
+            return Collections.emptyList();
+        }
+        try {
+            return TsonSemanticTokens.extract(document);
+        } catch (Throwable error) {
+            return Collections.emptyList();
+        }
     }
 
     @Override

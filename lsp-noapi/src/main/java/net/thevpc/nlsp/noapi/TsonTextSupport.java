@@ -334,6 +334,78 @@ final class TsonTextSupport {
         return found;
     }
 
+    /**
+     * Finds a schema declaration name inside {@code components.schemas} (or a
+     * root {@code schemas} block): {@code Name: type}, {@code Name { ... }} or
+     * {@code Name(...) { ... }}. Returns the range of the declaration name token.
+     */
+    static Range schemaDeclarationRange(TextDocument document, String name) {
+        if (document == null || name == null || name.isBlank()) {
+            return null;
+        }
+        List<NElementTokenImpl> tokens = tokens(document.text());
+        Deque<String> scopes = new ArrayDeque<>();
+        for (int i = 0; i < tokens.size(); i++) {
+            NElementTokenImpl token = tokens.get(i);
+            NElementTokenType type = token.type();
+            if (type == NElementTokenType.LBRACE) {
+                scopes.addLast(keyForOpen(tokens, i));
+                continue;
+            }
+            if (type == NElementTokenType.RBRACE) {
+                if (!scopes.isEmpty()) {
+                    scopes.removeLast();
+                }
+                continue;
+            }
+            if (type != NElementTokenType.NAME || !name.equals(tokenText(token))) {
+                continue;
+            }
+            if (!"schemas".equals(scopes.peekLast())) {
+                continue;
+            }
+            if (!isSchemaDeclarationAt(tokens, i)) {
+                continue;
+            }
+            return schemaDefinitionRange(document, token.startOffset(), token.endOffset());
+        }
+        return null;
+    }
+
+    private static boolean isSchemaDeclarationAt(List<NElementTokenImpl> tokens, int index) {
+        if (index + 1 >= tokens.size()) {
+            return false;
+        }
+        NElementTokenType next = tokens.get(index + 1).type();
+        if (next == NElementTokenType.COLON || next == NElementTokenType.LBRACE) {
+            return true;
+        }
+        if (next == NElementTokenType.LPAREN) {
+            int close = matchingToken(tokens, index + 1,
+                    NElementTokenType.LPAREN, NElementTokenType.RPAREN);
+            return close > index && close + 1 < tokens.size()
+                    && tokens.get(close + 1).type() == NElementTokenType.LBRACE;
+        }
+        return false;
+    }
+
+    private static int matchingToken(List<NElementTokenImpl> tokens, int open,
+                                     NElementTokenType openType, NElementTokenType closeType) {
+        int depth = 0;
+        for (int i = open; i < tokens.size(); i++) {
+            NElementTokenType type = tokens.get(i).type();
+            if (type == openType) {
+                depth++;
+            } else if (type == closeType) {
+                depth--;
+                if (depth == 0) {
+                    return i;
+                }
+            }
+        }
+        return -1;
+    }
+
     static Range schemaDefinitionRange(TextDocument document, int startOffset, int endOffset) {
         return clampRange(document, startOffset, endOffset);
     }

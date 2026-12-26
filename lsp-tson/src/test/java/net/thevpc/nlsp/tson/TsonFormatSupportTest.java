@@ -5,6 +5,7 @@ import net.thevpc.nlsp.api.Diagnostic;
 import net.thevpc.nlsp.api.DocumentSymbol;
 import net.thevpc.nlsp.api.FormattingOptions;
 import net.thevpc.nlsp.api.Range;
+import net.thevpc.nlsp.api.SemanticToken;
 import net.thevpc.nlsp.api.SymbolKind;
 import net.thevpc.nlsp.api.TextDocument;
 import net.thevpc.nlsp.api.TextEdit;
@@ -90,6 +91,50 @@ class TsonFormatSupportTest {
         assertEquals("count", count.name());
         assertEquals(Range.of(0, 16, 0, 21), count.selectionRange());
         assertEquals(Range.of(0, 16, 0, 24), count.range());
+    }
+
+    @Test
+    void semanticTokensDistinguishValuesObjectsAndAttributeNames() {
+        String text = """
+                @openapi("3.0.0")
+                info {
+                  id: demo
+                  count: 3
+                  enabled: true
+                  username: string(format: uuid)
+                  User(description: "User object") {
+                    id: string
+                  }
+                }
+                """;
+        List<SemanticToken> tokens = SUPPORT.semanticTokens(doc(text));
+        assertSemantic(tokens, "decorator", Range.of(0, 1, 0, 8));
+        assertSemantic(tokens, "class", Range.of(1, 0, 1, 4));
+        assertSemantic(tokens, "property", Range.of(2, 2, 2, 4));
+        assertSemantic(tokens, "variable", Range.of(2, 6, 2, 10));
+        assertSemantic(tokens, "number", Range.of(3, 9, 3, 10));
+        assertSemantic(tokens, "boolean", Range.of(4, 11, 4, 15));
+        assertSemantic(tokens, "function", Range.of(5, 12, 5, 18));
+        assertSemantic(tokens, "property", Range.of(5, 19, 5, 25));
+        assertSemantic(tokens, "struct", Range.of(6, 2, 6, 6));
+        assertSemantic(tokens, "property", Range.of(6, 7, 6, 18));
+        assertSemantic(tokens, "property", Range.of(7, 4, 7, 6));
+    }
+
+    @Test
+    void semanticTokensCoverNamedAndFullArrays() {
+        String text = """
+                tags [ "a" "b" ]
+                array(description: "items")[Item]
+                """;
+        List<SemanticToken> tokens = SUPPORT.semanticTokens(doc(text));
+        assertSemantic(tokens, "class", Range.of(0, 0, 0, 4));
+        assertSemantic(tokens, "struct", Range.of(1, 0, 1, 5));
+    }
+
+    private static void assertSemantic(List<SemanticToken> tokens, String type, Range range) {
+        assertTrue(tokens.stream().anyMatch(t -> t.type().equals(type) && t.range().equals(range)),
+                "missing " + type + " at " + range + " in " + tokens);
     }
 
     @Test

@@ -82,6 +82,27 @@ class NetBeansPluginTest {
     }
 
     @Test
+    void semanticTokenFontColorsAreProvided() throws Exception {
+        for (String name : new String[]{"tson-fontsColors-light.xml", "tson-fontsColors-dark.xml"}) {
+            try (InputStream in = getClass().getResourceAsStream("/net/thevpc/nlsp/nb/" + name)) {
+                assertNotNull(in, name + " missing");
+                String xml = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+                assertTrue(xml.contains("name=\"mod-number\" foreColor="), xml);
+                assertTrue(xml.contains("name=\"mod-boolean\" foreColor="), xml);
+                assertTrue(xml.contains("name=\"mod-property\""), xml);
+                assertTrue(xml.contains("name=\"mod-class\""), xml);
+                assertTrue(xml.contains("name=\"mod-struct\""), xml);
+                assertTrue(xml.contains("name=\"mod-function\""), xml);
+            }
+        }
+        try (InputStream in = getClass().getResourceAsStream("/net/thevpc/nlsp/nb/layer.xml")) {
+            String xml = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+            assertTrue(xml.contains("tson-fontsColors-light.xml"), xml);
+            assertTrue(xml.contains("tson-fontsColors-dark.xml"), xml);
+        }
+    }
+
+    @Test
     void mimeResolversCoverNutsNtfAndMtf() throws Exception {
         try (InputStream in = getClass().getResourceAsStream("/net/thevpc/nlsp/nb/layer.xml")) {
             assertNotNull(in, "layer.xml missing");

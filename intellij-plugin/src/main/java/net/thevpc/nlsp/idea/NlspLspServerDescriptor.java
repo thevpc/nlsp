@@ -7,6 +7,7 @@ import com.intellij.execution.configurations.GeneralCommandLine;
 import com.intellij.openapi.project.Project;
 import com.intellij.openapi.vfs.VirtualFile;
 import com.intellij.platform.lsp.api.LspServerDescriptor;
+import com.intellij.platform.lsp.api.customization.LspSemanticTokensSupport;
 
 /**
  * IntelliJ built-in LSP descriptor that launches the NLSP host over stdio.
@@ -14,6 +15,7 @@ import com.intellij.platform.lsp.api.LspServerDescriptor;
 public class NlspLspServerDescriptor extends LspServerDescriptor {
 
     public static final String PRESENTABLE_NAME = "NLSP";
+    private final LspSemanticTokensSupport semanticTokensSupport = new NlspSemanticTokensSupport();
 
     public NlspLspServerDescriptor(Project project, VirtualFile root) {
         super(project, PRESENTABLE_NAME, root == null ? new VirtualFile[0] : new VirtualFile[]{root});
@@ -23,6 +25,11 @@ public class NlspLspServerDescriptor extends LspServerDescriptor {
     public boolean isSupportedFile(VirtualFile file) {
         return file != null && !file.isDirectory()
                 && NlspFiles.isSupportedFileName(file.getName());
+    }
+
+    @Override
+    public LspSemanticTokensSupport getLspSemanticTokensSupport() {
+        return semanticTokensSupport;
     }
 
     @Override

@@ -149,4 +149,47 @@
             </folder>
         </folder>
     </folder>
+    <folder name="Editors">
+        <folder name="text">
+            <folder name="x-tson">
+                <folder name="FontsColors">
+            <folder name="NetBeans55">
+                <folder name="Defaults">
+                    <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
+                </folder>
+            </folder>
+            <folder name="NetBeansEarth">
+                <folder name="Defaults">
+                    <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
+                </folder>
+            </folder>
+            <folder name="FlatLafLight">
+                <folder name="Defaults">
+                    <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
+                </folder>
+            </folder>
+            <folder name="NetBeans">
+                <folder name="Defaults">
+                    <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-light.xml"/>
+                </folder>
+            </folder>
+            <folder name="CityLights">
+                <folder name="Defaults">
+                    <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-dark.xml"/>
+                </folder>
+            </folder>
+            <folder name="BlueTheme">
+                <folder name="Defaults">
+                    <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-dark.xml"/>
+                </folder>
+            </folder>
+            <folder name="FlatLafDark">
+                <folder name="Defaults">
+                    <file name="net-thevpc-nlsp-nb-tson-fontsColors.xml" url="tson-fontsColors-dark.xml"/>
+                </folder>
+            </folder>
+                </folder>
+            </folder>
+        </folder>
+    </folder>
 </filesystem>

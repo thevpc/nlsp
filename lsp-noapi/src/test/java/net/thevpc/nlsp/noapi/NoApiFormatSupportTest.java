@@ -4,6 +4,8 @@ import net.thevpc.nlsp.api.CompletionItem;
 import net.thevpc.nlsp.api.Diagnostic;
 import net.thevpc.nlsp.api.DiagnosticSeverity;
 import net.thevpc.nlsp.api.Hover;
+import net.thevpc.nlsp.api.Location;
+import net.thevpc.nlsp.api.Range;
 import net.thevpc.nlsp.api.Position;
 import net.thevpc.nlsp.api.TextDocument;
 import net.thevpc.nuts.Nuts;
@@ -141,6 +143,52 @@ class NoApiFormatSupportTest {
         Diagnostic d = diagnosticWithCode(SUPPORT.diagnose(doc(text)), "E_EXAMPLE_MISMATCH");
         assertTrue(d.message().contains("requires a string"), d.message());
         assertEquals(4, d.range().start().line(), d.toString());
+    }
+
+    @Test
+    void plainTsonOpenApiDocumentNavigatesToSchemaDeclaration() {
+        String text = """
+                @openapi("3.0.0")
+                components {
+                  schemas {
+                    User(description: "User object") {
+                      id: string
+                    }
+                  }
+                }
+                paths {
+                  GET("/users") {
+                    out(200): array(description: "list")[User]
+                  }
+                }
+                """;
+        TextDocument document = new TextDocument("file:///work/api.tson", "tson", 1, text);
+        assertTrue(NoApiFormatSupport.isNoApiDocument(document));
+
+        int usage = text.indexOf("[User]") + 1;
+        Position position = positionAt(text, usage);
+        List<Location> locations = SUPPORT.definition(document, position);
+        assertEquals(1, locations.size(), "definition: " + locations);
+        assertEquals(document.uri(), locations.get(0).uri());
+        assertEquals(Range.of(3, 4, 3, 8), locations.get(0).range());
+
+        // Plain non-OpenAPI TSON must stay owned by the TSON plugin.
+        TextDocument plain = new TextDocument("file:///work/plain.tson", "tson", 1, "{ a: 1 }");
+        assertFalse(NoApiFormatSupport.isNoApiDocument(plain));
+    }
+
+    private static Position positionAt(String text, int offset) {
+        int line = 0;
+        int column = 0;
+        for (int i = 0; i < offset && i < text.length(); i++) {
+            if (text.charAt(i) == '\n') {
+                line++;
+                column = 0;
+            } else {
+                column++;
+            }
+        }
+        return Position.of(line, column);
     }
 
     @Test

@@ -115,6 +115,18 @@
           "match": "(?<![A-Za-z0-9_$])(?:[A-Za-z_$][A-Za-z0-9_$.-]*|\"[^\"]*\"|'[^']*')(?=\\s*:)"
         },
         {
+          "name": "entity.name.type.tson",
+          "match": "(?<![A-Za-z0-9_$])(?:[A-Za-z_$][A-Za-z0-9_$.-]*)(?=\\s*\\([^\\n{}]*\\)\\s*[\\{\\[])"
+        },
+        {
+          "name": "entity.name.class.tson",
+          "match": "(?<![A-Za-z0-9_$])(?:[A-Za-z_$][A-Za-z0-9_$.-]*)(?=\\s*[\\{\\[])"
+        },
+        {
+          "name": "entity.name.function.tson",
+          "match": "(?<![A-Za-z0-9_$])(?:[A-Za-z_$][A-Za-z0-9_$.-]*)(?=\\s*\\()"
+        },
+        {
           "name": "variable.other.tson",
           "match": "[A-Za-z_$][A-Za-z0-9_$.-]*"
         }
