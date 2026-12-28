@@ -14,8 +14,7 @@
     <packaging>nbm</packaging>
 
     <properties>
-        <nb-version>RELEASE210</nb-version>
-        <netbeans.home>/home/vpc/programs/dev/netbeans/28</netbeans.home>
+        <nb-version>RELEASE320</nb-version>
     </properties>
 
     <build>
@@ -128,18 +127,14 @@
             <version>${nb-version}</version>
         </dependency>
         <dependency>
-            <groupId>org.netbeans.modules</groupId>
+            <groupId>org.netbeans.api</groupId>
             <artifactId>org-netbeans-modules-lsp-client</artifactId>
-            <version>RELEASE280</version>
-            <scope>system</scope>
-            <systemPath>${netbeans.home}/ide/modules/org-netbeans-modules-lsp-client.jar</systemPath>
+            <version>${nb-version}</version>
         </dependency>
         <dependency>
-            <groupId>org.netbeans.modules</groupId>
+            <groupId>org.netbeans.api</groupId>
             <artifactId>org-netbeans-modules-textmate-lexer</artifactId>
-            <version>RELEASE280</version>
-            <scope>system</scope>
-            <systemPath>${netbeans.home}/ide/modules/org-netbeans-modules-textmate-lexer.jar</systemPath>
+            <version>${nb-version}</version>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>

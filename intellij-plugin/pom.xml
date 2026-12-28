@@ -14,9 +14,20 @@
     <packaging>jar</packaging>
 
     <properties>
-        <idea.version>2025.3.3</idea.version>
-        <idea.home>/home/vpc/programs/dev/idea</idea.home>
+        <idea.version>2026.3.2</idea.version>
+        <idea.build>263.9005.84</idea.build>
     </properties>
+
+    <repositories>
+        <repository>
+            <id>intellij-repository-releases</id>
+            <url>https://www.jetbrains.com/intellij-repository/releases</url>
+        </repository>
+        <repository>
+            <id>intellij-dependencies</id>
+            <url>https://cache-redirector.jetbrains.com/intellij-dependencies</url>
+        </repository>
+    </repositories>
 
     <build>
         <plugins>
@@ -59,62 +70,48 @@
     </build>
 
     <dependencies>
-        <!-- IntelliJ Platform API jars are provided by the IDE at runtime. -->
+        <!-- IntelliJ Platform API modules, provided by the IDE at runtime. -->
         <dependency>
-            <groupId>com.jetbrains.intellij</groupId>
-            <artifactId>util-8</artifactId>
-            <version>${idea.version}</version>
-            <scope>system</scope>
-            <systemPath>${idea.home}/lib/util-8.jar</systemPath>
+            <groupId>com.jetbrains.intellij.platform</groupId>
+            <artifactId>lsp</artifactId>
+            <version>${idea.build}</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.jetbrains.intellij</groupId>
-            <artifactId>util_rt</artifactId>
-            <version>${idea.version}</version>
-            <scope>system</scope>
-            <systemPath>${idea.home}/lib/util_rt.jar</systemPath>
+            <groupId>com.jetbrains.intellij.platform</groupId>
+            <artifactId>core</artifactId>
+            <version>${idea.build}</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.jetbrains.intellij</groupId>
+            <groupId>com.jetbrains.intellij.platform</groupId>
+            <artifactId>core-impl</artifactId>
+            <version>${idea.build}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.jetbrains.intellij.platform</groupId>
+            <artifactId>ide-core</artifactId>
+            <version>${idea.build}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.jetbrains.intellij.platform</groupId>
+            <artifactId>util-ui</artifactId>
+            <version>${idea.build}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.jetbrains.intellij.platform</groupId>
             <artifactId>util</artifactId>
-            <version>${idea.version}</version>
-            <scope>system</scope>
-            <systemPath>${idea.home}/lib/util.jar</systemPath>
+            <version>${idea.build}</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>com.jetbrains.intellij</groupId>
+            <groupId>org.jetbrains</groupId>
             <artifactId>annotations</artifactId>
-            <version>${idea.version}</version>
-            <scope>system</scope>
-            <systemPath>${idea.home}/lib/annotations.jar</systemPath>
-        </dependency>
-        <dependency>
-            <groupId>com.jetbrains.intellij</groupId>
-            <artifactId>app</artifactId>
-            <version>${idea.version}</version>
-            <scope>system</scope>
-            <systemPath>${idea.home}/lib/app.jar</systemPath>
-        </dependency>
-        <dependency>
-            <groupId>com.jetbrains.intellij</groupId>
-            <artifactId>product-backend</artifactId>
-            <version>${idea.version}</version>
-            <scope>system</scope>
-            <systemPath>${idea.home}/lib/product-backend.jar</systemPath>
-        </dependency>
-        <dependency>
-            <groupId>com.jetbrains.intellij</groupId>
-            <artifactId>eclipse-lsp4j</artifactId>
-            <version>${idea.version}</version>
-            <scope>system</scope>
-            <systemPath>${idea.home}/lib/eclipse.lsp4j.jar</systemPath>
-        </dependency>
-        <dependency>
-            <groupId>com.jetbrains.intellij</groupId>
-            <artifactId>kotlinx-collections-immutable</artifactId>
-            <version>${idea.version}</version>
-            <scope>system</scope>
-            <systemPath>${idea.home}/lib/module-intellij.libraries.kotlinx.collections.immutable.jar</systemPath>
+            <version>26.1.0</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>

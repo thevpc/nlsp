@@ -16,7 +16,7 @@ class NlspFilesTest {
         assertTrue(NlspFiles.isSupportedFileName("sample.ntf"));
         assertTrue(NlspFiles.isSupportedFileName("sample.mtf"));
         assertTrue(NlspFiles.isSupportedFileName("sample.ntx"));
-        assertTrue(NlspFiles.isSupportedFileName("sample.hl"));
+        assertFalse(NlspFiles.isSupportedFileName("sample.hl"));
         assertTrue(NlspFiles.isSupportedFileName("SAMPLE.NUTS"));
         assertFalse(NlspFiles.isSupportedFileName("sample.txt"));
         assertFalse(NlspFiles.isSupportedFileName("aonuts"));
@@ -32,7 +32,7 @@ class NlspFilesTest {
         assertEquals("ntf", NlspFiles.languageIdForFileName("help.ntf"));
         assertEquals("mtf", NlspFiles.languageIdForFileName("readme.mtf"));
         assertEquals("ntx", NlspFiles.languageIdForFileName("deck.ntx"));
-        assertEquals("hl", NlspFiles.languageIdForFileName("main.hl"));
+        assertEquals("plaintext", NlspFiles.languageIdForFileName("main.hl"));
         assertEquals("plaintext", NlspFiles.languageIdForFileName("other.txt"));
         assertEquals("plaintext", NlspFiles.languageIdForFileName(null));
     }

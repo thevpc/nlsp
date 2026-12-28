@@ -23,8 +23,7 @@ public final class PluginConfig {
 
     public static final List<PluginSpec> BUILTIN_DEFAULTS = List.of(
             new PluginSpec("net.thevpc.nlsp:lsp-tson#1.0.0.0", true),
-            new PluginSpec("net.thevpc.nlsp:lsp-noapi#1.0.0.0", true),
-            new PluginSpec("net.thevpc.nlsp:lsp-hadra#1.0.0.0", true)
+            new PluginSpec("net.thevpc.nlsp:lsp-noapi#1.0.0.0", true)
     );
 
     private final List<PluginSpec> plugins;

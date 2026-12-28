@@ -7,7 +7,7 @@
   <idea-version since-build="253"/>
   <description><![CDATA[
     Nuts Language Server Protocol support for TSON, Nuts descriptors (<code>.nuts</code>),
-    NoAPI (<code>.noapi.tson</code>), NTF, MTF, NTexup (<code>.ntx</code>) and HadraLang files.
+    NoAPI (<code>.noapi.tson</code>), NTF, MTF and NTexup (<code>.ntx</code>) files.
   ]]></description>
   <depends>com.intellij.modules.platform</depends>
   <depends>com.intellij.modules.lsp</depends>
@@ -17,6 +17,6 @@
               implementationClass="net.thevpc.nlsp.idea.NlspFileType"
               fieldName="INSTANCE"
               language="TEXT"
-              extensions="tson;nuts;ntf;mtf;ntx;hl"/>
+              extensions="tson;nuts;ntf;mtf;ntx"/>
   </extensions>
 </idea-plugin>

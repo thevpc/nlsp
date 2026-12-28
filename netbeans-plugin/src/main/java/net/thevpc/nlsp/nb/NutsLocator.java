@@ -82,13 +82,15 @@ public final class NutsLocator {
         if (!Files.isDirectory(root)) {
             return null;
         }
-        try (Stream<Path> stream = Files.walk(root, 8)) {
+        try (Stream<Path> stream = Files.walk(root, 16)) {
             return stream
                     .filter(Files::isRegularFile)
                     .filter(p -> executableNames().contains(p.getFileName().toString()))
                     .filter(p -> p.toString().replace('\\', '/').contains("/id/net/thevpc/nuts/nuts/"))
                     .map(p -> p.toAbsolutePath().normalize().toString())
-                    .sorted()
+                    .sorted(java.util.Comparator
+                            .comparing((String s) -> !s.contains("/default-workspace/"))
+                            .thenComparing(java.util.Comparator.naturalOrder()))
                     .findFirst()
                     .orElse(null);
         } catch (IOException ex) {

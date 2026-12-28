@@ -19,8 +19,7 @@ public final class NlspFiles {
                 || lower.endsWith(".nuts")
                 || lower.endsWith(".ntf")
                 || lower.endsWith(".mtf")
-                || lower.endsWith(".ntx")
-                || lower.endsWith(".hl");
+                || lower.endsWith(".ntx");
     }
 
     public static String languageIdForFileName(String fileName) {
@@ -45,9 +44,6 @@ public final class NlspFiles {
         }
         if (lower.endsWith(".ntx")) {
             return "ntx";
-        }
-        if (lower.endsWith(".hl")) {
-            return "hl";
         }
         return "plaintext";
     }

@@ -21,7 +21,7 @@ class PluginDescriptorTest {
             assertTrue(xml.contains("platform.lsp.serverSupportProvider"), xml);
             assertTrue(xml.contains("net.thevpc.nlsp.idea.NlspLspServerSupportProvider"), xml);
             assertTrue(xml.contains("net.thevpc.nlsp.idea.NlspFileType"), xml);
-            assertTrue(xml.contains("extensions=\"tson;nuts;ntf;mtf;ntx;hl\""), xml);
+            assertTrue(xml.contains("extensions=\"tson;nuts;ntf;mtf;ntx\""), xml);
         }
     }
 
